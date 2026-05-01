@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Registration{% endblock %}
+
+{% block content %}
+{% load static %}
+    <div class="container">
+    <h1>User Registration</h1>
+    <div class="col-6">
+        <form name="reg-frm" method="post">
+            {% csrf_token %}
+            {%  for frm in form %}
+            <div class="mb-3">
+                <label class="form-label">
+                    {{frm.label}}
+                </label>
+                
+                {{frm}}
+                {% endfor %}
+                <button type="submit" name="ok" class="btn btn-primary">Register</button>
+            </div>
+        </form>
+        {% if messages %}
+        {% for msg in messages %}
+        {{msg}}
+        {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %} 
+

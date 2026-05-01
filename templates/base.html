@@ -1,0 +1,164 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="{% static 'home.css' %}">
+
+<title>{% block title %}Dreamy Bites{% endblock %}</title>
+</head>
+<body>
+    <!-- TOP BAR -->
+</div><!-- ══════════ TOP BAR ══════════ -->
+<!-- Changed class from 'top-bar' to 'top-info-bar' to match your CSS -->
+<div class="top-info-bar text-center">
+  🌸 Free delivery on orders above ₹899 &nbsp;|&nbsp; Use code <strong>DREAMY15</strong> for 15% off your first order 🌸
+</div>
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <div class="logo-icon">
+        <div class="logo-icon">
+        <img src="{% static 'pic1.jpeg' %}" alt="Icon" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 0px;">
+    </div>
+      </div>
+      Dreamy Bites
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+     <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'home' %}">Home</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About Us</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="{% url 'shop' %}">Shop</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#menu" role="button" data-bs-toggle="dropdown">Menu</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('trending')">🔥 Trending</a></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('theme')">🎨 Theme Cakes</a></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('wedding')">💍 Wedding Cakes</a></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('custom')">✨ Custom Cakes</a></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('cupcakes')">🧁 Cupcakes</a></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('pastries')">🍰 Pastries</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('seasonal')">🌸 Seasonal Specials</a></li>
+            <li><a class="dropdown-item" href="#menu" onclick="switchTab('3d cakes')">🎂 3D-Cakes</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'contact'%}">Contact Us</a>
+         </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <!-- Cart -->
+        <button class="btn-cart" data-bs-toggle="modal" data-bs-target="#cartModal">
+          <i class="bi bi-bag-heart"></i> Cart
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <!-- Login -->
+        <button class="btn-login" data-bs-toggle="modal" data-bs-target="#authModal">Login</button>
+        <!-- Sign up -->
+        <button class="btn-signup" data-bs-toggle="modal" data-bs-target="#authModal">Sign Up</button>
+        <!-- Profile -->
+        <div class="dropdown d-none" id="profileDropdown">
+          <button class="btn-cart dropdown-toggle" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> Profile
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>My Account</a></li>
+            <li><a class="dropdown-item" href="#"><i class="bi bi-clock-history me-2"></i>Order History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     MAIN CONTENT AREA
+══════════════════════════════════════ -->
+<main style="min-height: 80vh;"> 
+        {% block content %}
+        <!-- This is where the About page content will appear -->
+        {% endblock %}
+    </main>
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-2">🎂 Dreamy Bites</div>
+        <p style="line-height:1.85;margin-bottom:16px;">Handcrafted artisan cakes made with love in the heart of Kolkata. Every order is a promise of quality, creativity, and joy.</p>
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+          <a href="#"><i class="bi bi-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#home">Home</a></li>
+          <li class="mb-2"><a href="#about">About Us</a></li>
+          <li class="mb-2"><a href="#shop">Shop</a></li>
+          <li class="mb-2"><a href="#contact">Contact</a></li>
+          <li class="mb-2"><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Work Times</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2">Mon – Fri: 9am – 9pm</li>
+          <li class="mb-2">Saturday: 9am – 6pm</li>
+          <li class="mb-2">Sunday: 10am – 7pm</li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h5>Stay Sweet</h5>
+        <p>Subscribe for exclusive offers, new flavours & seasonal drops.</p>
+        <div class="input-group mt-2">
+          <input type="email" class="form-control" placeholder="your@email.com"
+            style="border-radius:20px 0 0 20px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-size:.88rem;">
+          <button class="btn" style="background:var(--pink-deep);color:#fff;border-radius:0 20px 20px 0;font-size:.85rem;padding:0 16px;">Subscribe</button>
+        </div>
+        <div class="mt-4">
+          <p><i class="bi bi-geo-alt me-2" style="color:var(--pink)"></i>42 Park Street, Elgin, Kolkata – 700016</p>
+          <p><i class="bi bi-telephone me-2" style="color:var(--pink)"></i><li>+91 7439425394</li>
+                                                                            <li>+91 7478819454</li>
+                                                                            <li>+91 8515097107</li>
+                                                                            <li>+91 8961975459</li></p>
+          <p><i class="bi bi-envelope me-2" style="color:var(--pink)"></i>hello@dreamybites.in</p>
+          <p><i class="bi bi-clock me-2" style="color:var(--pink)"></i>Mon–Sat 9am–9pm · Sun 10am–7pm</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom text-center">
+    <div class="container">© 2024 Dreamy Bites. Made with love in Kolkata &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms & Conditions</a></div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>
