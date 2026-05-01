@@ -5,542 +5,508 @@
 {% block content %}
 {% load static %}
 
+<head>
+  <style>
+    /* ── MENU ── */
+    #menu { background: var(--green-light); }
+    .menu-tabs .nav-link {
+      border-radius: 22px !important;
+      padding: 9px 22px;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 2px solid transparent;
+      background: #fff;
+      margin: 4px;
+      transition: all .2s;
+    }
+    .menu-tabs .nav-link.active {
+      background: var(--pink-deep);
+      color: #fff;
+      border-color: var(--pink-deep);
+    }
+    .menu-tabs .nav-link:hover:not(.active) { border-color: var(--pink); color: var(--brown); }
 
-<!-- HERO SECTION -->
-<section id="home">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <span class="hero-tag">✦ Freshly Baked Every Day</span>
-                <h1 class="hero-title">Artisan Cakes<br>Made with <em>Love &amp; Care</em></h1>
-                <p class="hero-sub">Handcrafted fresh with the finest ingredients and a whole lot of heart.</p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="{% url 'shop' %}" class="btn-hero-main">Shop Now</a>
-                    <a href="#about" class="btn-hero-outline">Our Story</a>
-                </div>
-            </div>
-            <div class="col-lg-6 text-center">
-                <div class="hero-circle">🎂</div>
-            </div>
+    .cake-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      border: none;
+      height: 100%;
+    }
+    .cake-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+    .cake-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .cake-img.bg-pink { background: var(--pink-light); }
+    .cake-img.bg-green { background: var(--green-light); }
+    .cake-img.bg-peach { background: #fde8d8; }
+    .cake-card .card-body { padding: 18px; }
+    .cake-card .card-title { font-size: 1rem; font-weight: 700; color: var(--brown); }
+    .cake-card .card-text { font-size: .82rem; color: var(--muted); }
+    .cake-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-deep); font-weight: 700; }
+    .btn-add {
+      background: var(--pink-deep);
+      color: #fff; border: none;
+      border-radius: 18px;
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      transition: background .2s;
+    }
+    .btn-add:hover { background: var(--pink); }
+
+  </style>
+</head>
+<!-- ══════════ HERO ══════════ -->
+<section id="home" class="py-5">
+  <div class="container py-5">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="hero-badge">✦ Handcrafted with love since 2016</span>
+        <h1 class="hero-title">Every Slice Tells a <em>Sweet Story</em></h1>
+        <p class="hero-sub">Artisan cakes baked fresh daily with premium ingredients. From dreamy wedding tiers to whimsical birthday creations — we make moments unforgettable.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#menu" class="btn-hero-primary text-decoration-none">Explore Our Menu</a>
+          <a href="#contact" class="btn-hero-outline text-decoration-none">Order a Custom Cake</a>
         </div>
+        <div class="d-flex gap-4 mt-4">
+          <div><h4 style="color:var(--pink-deep);font-family:'Playfair Display',serif">4.9★</h4><small class="text-muted">500+ Reviews</small></div>
+          <div style="border-left:2px solid var(--pink-light);padding-left:16px;"><h4 style="color:var(--green-deep);font-family:'Playfair Display',serif">200+</h4><small class="text-muted">Flavours</small></div>
+          <div style="border-left:2px solid var(--pink-light);padding-left:16px;"><h4 style="color:var(--pink-deep);font-family:'Playfair Display',serif">12K+</h4><small class="text-muted">Happy Customers</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-img-wrap">
+          <div class="hero-circle floating">
+            <img src="{% static 'pic1_1.png' %}" alt="Cake">
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- BEST SELLERS (Aligned with Product Card CSS) -->
-<section id="featured" class="py-5">
-    <div class="container">
-        <div class="text-center mb-5">
-            <div class="section-tag">Hand-Picked for You</div>
-            <h2 class="section-title">Our Best Sellers</h2>
-            <div class="section-divider mx-auto"></div>
-        </div>
-
-        <div class="row g-4">
-            <!-- Single Product Card -->
-            <div class="col-sm-6 col-lg-3">
-                <div class="product-card">
-                    <div class="product-img bg-pink">🍓
-                        <span class="prod-badge">Bestseller</span>
-                        <button class="wish-btn"><i class="bi bi-heart"></i></button>
-                    </div>
-                    <!-- CHANGED CLASSES BELOW TO MATCH YOUR CSS -->
-                    <div class="card-body">
-                        <div class="card-cat">Fruit Cake</div>
-                        <div class="card-name">Strawberry Bliss</div>
-                        <div class="card-stars">★★★★★ <span>(128)</span></div>
-                        <p class="card-desc">Fresh strawberries & moist sponge layers.</p>
-                        <div class="card-footer-row">
-                            <div class="card-price">₹ 300</div>
-                            <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Repeat for other cards... -->
-        
-
-<!-- ═══════════════════════════════════
-     2 · STATS STRIP
-═══════════════════════════════════ -->
+<!-- STATS -->
 <div class="stats-strip">
   <div class="container">
-    <div class="row text-center g-4">
-      <div class="col-6 col-md-3 stat-item">
-        <h3>10k+</h3>
-        <p>Orders Delivered</p>
-      </div>
-      <div class="col-6 col-md-3 stat-item">
-        <h3>50+</h3>
-        <p>Cake Varieties</p>
-      </div>
-      <div class="col-6 col-md-3 stat-item">
-        <h3>99%</h3>
-        <p>Happy Customers</p>
-      </div>
-      <div class="col-6 col-md-3 stat-item">
-        <h3>8yrs</h3>
-        <p>Baking Experience</p>
-      </div>
+    <div class="row text-center gy-3">
+      <div class="col-6 col-md-3 stat-item"><h3>12K+</h3><p>Cakes Delivered</p></div>
+      <div class="col-6 col-md-3 stat-item"><h3>200+</h3><p>Unique Flavours</p></div>
+      <div class="col-6 col-md-3 stat-item"><h3>98%</h3><p>Happy Customers</p></div>
+      <div class="col-6 col-md-3 stat-item"><h3>8+</h3><p>Years of Sweetness</p></div>
     </div>
   </div>
 </div>
 
-
-<!-- ═══════════════════════════════════
-     3 · CAKE CATEGORIES
-═══════════════════════════════════ -->
-<section id="categories">
-  <div class="container">
-
-    <div class="text-center mb-5">
-      <div class="section-tag">Browse by Type</div>
-      <h2 class="section-title">Our Cake Categories</h2>
-      <div class="section-divider mx-auto mt-2"></div>
-    </div>
-
-    <div class="row g-4 justify-content-center">
-
-      <div class="col-6 col-sm-4 col-lg-2">
-        <a href="{% url 'shop' %}" class="cat-card">
-          <div class="cat-icon ci-pink">🍓</div>
-          <div class="cat-name">Fruit Cake</div>
-          <div class="cat-count-lbl">4 items</div>
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-lg-2">
-        <a href="{% url 'shop' %}" class="cat-card">
-          <div class="cat-icon ci-choc">🍫</div>
-          <div class="cat-name">Chocolate</div>
-          <div class="cat-count-lbl">4 items</div>
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-lg-2">
-        <a href="{% url 'shop' %}" class="cat-card">
-          <div class="cat-icon ci-lav">🧁</div>
-          <div class="cat-name">CupCakes</div>
-          <div class="cat-count-lbl">4 items</div>
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-lg-2">
-        <a href="{% url 'shop' %}" class="cat-card">
-          <div class="cat-icon ci-pink">🎉</div>
-          <div class="cat-name">Birthday</div>
-          <div class="cat-count-lbl">3 items</div>
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-lg-2">
-        <a href="{% url 'shop' %}" class="cat-card">
-          <div class="cat-icon ci-green">✨</div>
-          <div class="cat-name">Custom</div>
-          <div class="cat-count-lbl">3 items</div>
-        </a>
-      </div>
-
-      <div class="col-6 col-sm-4 col-lg-2">
-        <a href="{% url 'shop' %}" class="cat-card">
-          <div class="cat-icon ci-peach">🍰</div>
-          <div class="cat-name">All Cakes</div>
-          <div class="cat-count-lbl">18 items</div>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════
-     4 · FEATURED PRODUCTS
-═══════════════════════════════════ -->
-<section id="featured">
-  <div class="container">
-
-    <div class="d-flex flex-wrap align-items-end justify-content-between mb-5 gap-3">
-      <div>
-        <div class="section-tag">Hand-Picked for You</div>
-        <h2 class="section-title">Our Best Sellers</h2>
-        <div class="section-divider mt-2"></div>
-      </div>
-      <a href="{% url 'shop' %}" class="btn-view-all">View All Cakes →</a>
-    </div>
-
-    <div class="row g-4">
-
-      <!-- Card 1 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-pink">🍓
-            <span class="prod-badge">Bestseller</span>
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Fruit Cake</div>
-            <div class="p-card-name">Strawberry Bliss</div>
-            <div class="p-card-stars">★★★★★ <span>(128)</span></div>
-            <div class="p-card-desc">Fresh strawberries, Chantilly cream &amp; moist sponge layers</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 300</div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-choc">🍫
-            <span class="prod-badge gld">Fan Fav</span>
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Chocolate Cake</div>
-            <div class="p-card-name">Dark Truffle</div>
-            <div class="p-card-stars">★★★★★ <span>(215)</span></div>
-            <div class="p-card-desc">Belgian dark chocolate, salted caramel &amp; hazelnut praline</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 567 <span class="old">₹750</span></div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-pink">🎉
-            <span class="prod-badge">Party Hit</span>
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Birthday Cake</div>
-            <div class="p-card-name">Birthday Classic</div>
-            <div class="p-card-stars">★★★★★ <span>(312)</span></div>
-            <div class="p-card-desc">Vanilla sponge, rainbow sprinkles &amp; signature butter cream</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 500</div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-peach">🥭
-            <span class="prod-badge grn">New</span>
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Fruit Cake</div>
-            <div class="p-card-name">Mango Tango</div>
-            <div class="p-card-stars">★★★★★ <span>(96)</span></div>
-            <div class="p-card-desc">Alphonso mango mousse, cream layers &amp; fresh mango glaze</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 500</div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-lav">🧁
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">CupCake</div>
-            <div class="p-card-name">Pink Velvet</div>
-            <div class="p-card-stars">★★★★★ <span>(204)</span></div>
-            <div class="p-card-desc">Moist red velvet base with cream cheese rose swirl topping</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 85 <small style="font-size:.7rem;color:var(--muted)">/pc</small></div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-green">🦄
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Birthday Cake</div>
-            <div class="p-card-name">Unicorn Birthday</div>
-            <div class="p-card-stars">★★★★★ <span>(91)</span></div>
-            <div class="p-card-desc">Pastel ombré sponge with edible glitter &amp; sugar horn</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 1,300</div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 7 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-pink">🌋
-            <span class="prod-badge">Hot</span>
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Chocolate Cake</div>
-            <div class="p-card-name">Molten Lava</div>
-            <div class="p-card-stars">★★★★★ <span>(182)</span></div>
-            <div class="p-card-desc">Warm gooey chocolate centre, cocoa sponge &amp; vanilla dust</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 780</div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 8 -->
-      <div class="col-sm-6 col-lg-3">
-        <div class="product-card">
-          <div class="product-img pi-peach">🎨
-            <span class="prod-badge">Custom</span>
-            <button class="wish-btn"><i class="bi bi-heart"></i></button>
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-cat">Custom Cake</div>
-            <div class="p-card-name">Designer Fondant</div>
-            <div class="p-card-stars">★★★★★ <span>(43)</span></div>
-            <div class="p-card-desc">Fully bespoke fondant design sculpted to your theme</div>
-            <div class="p-card-footer">
-              <div class="p-card-price">₹ 4,580</div>
-              <button class="btn-add" onclick="cartFeedback(this)">Add to cart</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /row -->
-    </div>
-    </div>
-</section>
-
-    <div class="text-center mt-5">
-      <a href="{% url 'shop' %}" class="btn-view-all">Browse All 18+ Cakes →</a>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════
-     5 · ABOUT US
-═══════════════════════════════════ -->
-<section id="about">
-  <div class="container">
-    <div class="row align-items-center g-5">
-
-      <div class="col-lg-5">
-        <div class="about-img-wrap">🎂</div>
-      </div>
-
-      <div class="col-lg-7">
-        <div class="section-tag">Our Story</div>
-        <h2 class="section-title">Baking Joy Since 2016</h2>
-        <div class="section-divider mb-4"></div>
-        <p style="font-size:.92rem;color:var(--muted);line-height:1.9;margin-bottom:28px;">
-          A perfect blend of a soft, chewy cookie and the sweetness of a cake!
-          Our cakes are baked to golden perfection, topped with rich frosting and
-          fun decorations — ideal for birthdays, celebrations, or simply treating yourself.
-          Every bite is a delicious mix of nostalgia and indulgence.
-        </p>
-
-        <div class="about-feat">
-          <div class="about-icon">🌿</div>
-          <div>
-            <h6>100% Natural Ingredients</h6>
-            <p>We use only farm-fresh, preservative-free ingredients in every single batch.</p>
-          </div>
-        </div>
-
-        <div class="about-feat">
-          <div class="about-icon">🎨</div>
-          <div>
-            <h6>Custom Designs Available</h6>
-            <p>Tell us your vision and we'll sculpt it into a stunning edible masterpiece.</p>
-          </div>
-        </div>
-
-        <div class="about-feat">
-          <div class="about-icon">🚚</div>
-          <div>
-            <h6>Same-Day Delivery</h6>
-            <p>Order by noon and receive your cake fresh at your doorstep the same day.</p>
-          </div>
-        </div>
-
-        <a href="{% url 'about' %}" class="btn-hero-main mt-2 d-inline-block">Learn More About Us</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════
-     6 · WHY CHOOSE US
-═══════════════════════════════════ -->
-<section id="why">
-  <div class="container">
-
-    <div class="text-center mb-5">
-      <div class="section-tag">Why Customers Love Us</div>
-      <h2 class="section-title">What Makes Us Special</h2>
-      <div class="section-divider mx-auto mt-2"></div>
-    </div>
-
-    <div class="row g-4">
-
-      <div class="col-sm-6 col-lg-3">
-        <div class="why-card">
-          <div class="why-icon wi-pink">🌸</div>
-          <h5>Fresh Daily Bakes</h5>
-          <p>Every cake is baked fresh on the day of delivery — no freezing, ever.</p>
-        </div>
-      </div>
-
-      <div class="col-sm-6 col-lg-3">
-        <div class="why-card">
-          <div class="why-icon wi-green">🎯</div>
-          <h5>Custom Orders</h5>
-          <p>From theme cakes to 5-tier wedding showstoppers, we do it all.</p>
-        </div>
-      </div>
-
-      <div class="col-sm-6 col-lg-3">
-        <div class="why-card">
-          <div class="why-icon wi-peach">🚀</div>
-          <h5>Fast Delivery</h5>
-          <p>We deliver across the city within 2–4 hours. No compromise on freshness.</p>
-        </div>
-      </div>
-
-      <div class="col-sm-6 col-lg-3">
-        <div class="why-card">
-          <div class="why-icon wi-lav">💯</div>
-          <h5>Quality Guarantee</h5>
-          <p>Unhappy with your order? We'll bake it again — completely free of charge.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════
-     7 · SPECIAL OFFER BANNER
-═══════════════════════════════════ -->
-<section id="offer">
-  <div class="container">
-    <div class="row align-items-center g-4">
-
-      <div class="col-lg-7">
-        <span class="offer-tag">🎉 Limited Time Offer</span>
-        <h2 class="offer-title">20% Off on All<br>Custom Cakes This Week!</h2>
-        <p class="offer-sub">
-          Celebrate your special moments with a cake that's as unique as you are.
-          Use code <span class="offer-code">DREAMY15</span> at checkout and save big!
-        </p>
-        <a href="{% url 'shop' %}" class="btn-offer">Shop Now</a>
-      </div>
-
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about" class="py-5">
+  <div class="container py-4">
+    <div class="row gy-5 align-items-center">
       <div class="col-lg-5 text-center">
-        <div class="offer-emoji">🎂</div>
+        <div style="font-size:7rem;background:var(--pink-light);border-radius:28px;padding:40px;display:inline-block;">🧑‍🍳</div>
       </div>
-
+      <div class="col-lg-7">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Baked with Passion, Served with Love</h2>
+        <p class="mt-3" style="color:var(--muted);line-height:1.8;">Founded in 2016 by pastry chef Ananya Bose, Dreamy Bites began as a tiny home bakery in Kolkata. Today we're a beloved destination for celebrations of every size — but our recipe for love and craft has never changed.</p>
+        <div class="about-card mt-4">
+          <div class="about-feature">
+            <div class="about-icon">🌿</div>
+            <div><strong>100% Natural Ingredients</strong><br><small class="text-muted">No artificial colours or preservatives — ever.</small></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-icon">🎨</div>
+            <div><strong>Custom Designs</strong><br><small class="text-muted">Tailored to your vision, down to the last petal.</small></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-icon">🚚</div>
+            <div><strong>Same-Day Delivery</strong><br><small class="text-muted">Fresh to your door, right on time.</small></div>
+          </div>
+          <div class="about-feature mb-0">
+            <div class="about-icon">🏆</div>
+            <div><strong>Award Winning</strong><br><small class="text-muted">Best Artisan Bakery – Kolkata Food Awards 2023 & 2024.</small></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ══════════ MENU ══════════ -->
+<section id="menu" class="py-5">
+  <div class="container py-4">
+    <div class="text-center mb-4">
+      <p class="section-tag">Our Menu</p>
+      <h2 class="section-title">Discover Your Perfect Cake</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
 
-<!-- ═══════════════════════════════════
-     8 · TESTIMONIALS
-═══════════════════════════════════ -->
-<section id="testimonials">
-  <div class="container">
+    <!-- Tabs -->
+    <ul class="nav menu-tabs justify-content-center flex-wrap mb-4" id="menuTab" role="tablist">
+      <li class="nav-item"><button class="nav-link active" id="tab-trending" data-bs-toggle="tab" data-bs-target="#trending" role="tab">🔥 Trending</button></li>
+      <li class="nav-item"><button class="nav-link" id="tab-theme" data-bs-toggle="tab" data-bs-target="#theme" role="tab">🎨 Theme Cakes</button></li>
+      <li class="nav-item"><button class="nav-link" id="tab-wedding" data-bs-toggle="tab" data-bs-target="#wedding" role="tab">💍 Wedding Cakes</button></li>
+      <li class="nav-item"><button class="nav-link" id="tab-custom" data-bs-toggle="tab" data-bs-target="#custom" role="tab">✨ Custom Cakes</button></li>
+      <li class="nav-item"><button class="nav-link" id="tab-cupcakes" data-bs-toggle="tab" data-bs-target="#cupcakes" role="tab">🧁 Cupcakes</button></li>
+      <li class="nav-item"><button class="nav-link" id="tab-seasonal" data-bs-toggle="tab" data-bs-target="#seasonal" role="tab">🌸 Seasonal</button></li>
+    </ul>
 
+    <div class="tab-content" id="menuTabContent">
+
+      <!-- TRENDING -->
+      <div class="tab-pane fade show active" id="trending" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🍓</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--pink-deep);width:fit-content">Bestseller</span>
+                <h5 class="card-title">Strawberry Dream</h5>
+                <p class="card-text flex-grow-1">Fresh strawberries, Chantilly cream & sponge layers</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 820</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-green">🍵</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--green-deep);width:fit-content">New</span>
+                <h5 class="card-title">Matcha Bliss</h5>
+                <p class="card-text flex-grow-1">Premium matcha, white chocolate ganache & red bean</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 950</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-peach">🍑</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Peach Velvet</h5>
+                <p class="card-text flex-grow-1">Peach compote, cream cheese frosting & velvet crumb</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 780</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🍫</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:#c8956c;width:fit-content">Fan Favourite</span>
+                <h5 class="card-title">Dark Truffle</h5>
+                <p class="card-text flex-grow-1">Belgian dark chocolate, salted caramel & hazelnut</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,050</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEME -->
+      <div class="tab-pane fade" id="theme" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🌈</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Rainbow Carousel</h5>
+                <p class="card-text flex-grow-1">Six rainbow layers, vanilla buttercream & sprinkles</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,200</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-green">🦄</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--pink-deep);width:fit-content">Popular</span>
+                <h5 class="card-title">Unicorn Fantasy</h5>
+                <p class="card-text flex-grow-1">Pastel ombré layers with edible glitter horns</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,450</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-peach">🚀</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Galactic Explorer</h5>
+                <p class="card-text flex-grow-1">Galaxy swirl fondant with surprise candy core</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,300</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🌊</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Ocean Cascade</h5>
+                <p class="card-text flex-grow-1">Blue ombré with meringue waves & gold shell accents</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,380</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEDDING -->
+      <div class="tab-pane fade" id="wedding" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">💍</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--pink-deep);width:fit-content">3-Tier</span>
+                <h5 class="card-title">Eternal Rose</h5>
+                <p class="card-text flex-grow-1">Rose & lychee mousse with sugar-flower cascade</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 6,500</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-green">🕊️</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--green-deep);width:fit-content">5-Tier</span>
+                <h5 class="card-title">Grand Ivory</h5>
+                <p class="card-text flex-grow-1">Classic white fondant, pearls & hand-piped lace</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 12,000</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-peach">✨</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Golden Luxe</h5>
+                <p class="card-text flex-grow-1">Champagne sponge, gold leaf & praline filling</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 9,800</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🌷</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Blushing Garden</h5>
+                <p class="card-text flex-grow-1">Blush drip cake with fresh floral & macaron tower</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 7,200</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOM -->
+      <div class="tab-pane fade" id="custom" role="tabpanel">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-5 text-center" style="font-size:7rem">🎨</div>
+          <div class="col-lg-7">
+            <h3 class="mb-3" style="color:var(--brown)">Dream It. We'll Bake It.</h3>
+            <p style="color:var(--muted);line-height:1.8;">Have a unique vision? Our custom cake studio can bring any concept to life — character cakes, corporate logos, photo prints, pull-apart designs, gravity-defying sculptures and more.</p>
+            <ul class="mt-3" style="color:var(--muted);line-height:2;">
+              <li>🖼 Photo & edible image printing</li>
+              <li>🎭 Character & movie-theme sculpts</li>
+              <li>🏢 Corporate branding cakes</li>
+              <li>🎪 Multi-tiered structural builds</li>
+            </ul>
+            <a href="#contact" class="btn-hero-primary text-decoration-none mt-4 d-inline-block">Request a Custom Cake</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUPCAKES -->
+      <div class="tab-pane fade" id="cupcakes" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🧁</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Classic Pink Velvet</h5>
+                <p class="card-text flex-grow-1">Moist red velvet base, cream cheese rose swirl</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 85 / pc</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-green">🍋</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Lemon Herb</h5>
+                <p class="card-text flex-grow-1">Zesty lemon curd centre, lavender buttercream</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 90 / pc</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-peach">☕</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Coffee Caramel</h5>
+                <p class="card-text flex-grow-1">Espresso sponge, salted caramel drizzle, coffee cream</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 95 / pc</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🍇</div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Berry Medley</h5>
+                <p class="card-text flex-grow-1">Mixed berry compote, vanilla Swiss meringue</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 88 / pc</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEASONAL -->
+      <div class="tab-pane fade" id="seasonal" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-4">
+            <div class="cake-card card">
+              <div class="cake-img bg-pink">🌸</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--pink-deep);width:fit-content">Spring Special</span>
+                <h5 class="card-title">Cherry Blossom Cake</h5>
+                <p class="card-text flex-grow-1">Sakura-infused sponge with yuzu cream & pressed flower décor</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,100</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="cake-card card">
+              <div class="cake-img bg-peach">🪔</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:#c8956c;width:fit-content">Festive Edition</span>
+                <h5 class="card-title">Diwali Gold</h5>
+                <p class="card-text flex-grow-1">Saffron & pistachio cake with gold dust & kaju motifs</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,350</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="cake-card card">
+              <div class="cake-img bg-green">🎄</div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge mb-2" style="background:var(--green-deep);width:fit-content">Winter Special</span>
+                <h5 class="card-title">Snowflake Delight</h5>
+                <p class="card-text flex-grow-1">Peppermint & white chocolate cake with sugar snowflakes</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="cake-price">₹ 1,180</span>
+                  <button class="btn-add" onclick="addToCart()">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-content -->
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section id="testimonials" class="py-5">
+  <div class="container py-4">
     <div class="text-center mb-5">
-      <div class="section-tag">What They Say</div>
-      <h2 class="section-title">Happy Customers</h2>
-      <div class="section-divider mx-auto mt-2"></div>
+      <p class="section-tag">Love Notes</p>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="section-divider mx-auto"></div>
     </div>
-
     <div class="row g-4">
-
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-4">
         <div class="testi-card">
           <div class="stars">★★★★★</div>
-          <p class="testi-quote">
-            "The Strawberry Bliss cake was absolutely divine. My family couldn't stop
-            raving about it at the party. Will definitely order again!"
-          </p>
+          <p class="testi-quote">"The wedding cake was an absolute masterpiece. Every guest was speechless — it tasted even better than it looked!"</p>
           <div class="d-flex align-items-center">
-            <div class="testi-avatar">👩</div>
-            <div>
-              <div class="testi-author">Priya Sharma</div>
-              <div class="testi-role">Regular Customer · Kolkata</div>
-            </div>
+            <div class="testi-avatar">👰</div>
+            <div><div class="testi-author">Priya Sharma</div><small class="text-muted">Wedding Cake Client</small></div>
           </div>
         </div>
       </div>
-
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-4">
         <div class="testi-card">
           <div class="stars">★★★★★</div>
-          <p class="testi-quote">
-            "Ordered a custom 3-tier wedding cake and it was a showstopper! Everyone
-            at the reception asked where we got it. Stunning and delicious!"
-          </p>
+          <p class="testi-quote">"Ordered the unicorn theme cake for my daughter's birthday. She was over the moon! Delivery was on time and packaging was perfect."</p>
           <div class="d-flex align-items-center">
-            <div class="testi-avatar">👨</div>
-            <div>
-              <div class="testi-author">Rahul &amp; Meera</div>
-              <div class="testi-role">Wedding Clients · Kolkata</div>
-            </div>
+            <div class="testi-avatar">🙋</div>
+            <div><div class="testi-author">Riya Dasgupta</div><small class="text-muted">Theme Cake Order</small></div>
           </div>
         </div>
       </div>
-
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-4">
         <div class="testi-card">
           <div class="stars">★★★★★</div>
-          <p class="testi-quote">
-            "Same-day delivery, perfectly packaged and incredibly fresh. The Dark
-            Truffle is the best chocolate cake I've ever had. Simply outstanding!"
-          </p>
+          <p class="testi-quote">"The matcha bliss cake is unlike anything else in Kolkata. Subtle, elegant, and absolutely divine. Already my 4th order!"</p>
           <div class="d-flex align-items-center">
-            <div class="testi-avatar">👩</div>
-            <div>
-              <div class="testi-author">Ananya Das</div>
-              <div class="testi-role">Birthday Customer · Kolkata</div>
-            </div>
+            <div class="testi-avatar">🧑</div>
+            <div><div class="testi-author">Arjun Mehta</div><small class="text-muted">Regular Customer</small></div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
-
 
 <script>
   function cartFeedback(btn) {

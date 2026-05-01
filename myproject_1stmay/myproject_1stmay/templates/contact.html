@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Dreamy Bites{% endblock %}
+
+{% block content %}
+ <div class="page-breadcrumb">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="home.html"><i class="bi bi-house me-1"></i>Home</a></li>
+      <li class="breadcrumb-item active">Contact Us</li>
+    </ol>
+  </div>
+</div>
+    <div class="contact-banner text-center py-5 mb-5 shadow-sm" style="background: linear-gradient(135deg, #e6f4e8 0%, #fce8ef 100%); border-bottom: 2px solid #f2b5c8;">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-0" style="color: #6b4c3b; font-family: 'Playfair Display', serif; letter-spacing: 2px;">
+                Contact Us
+            </h1>
+            <p class="lead mt-2 mb-0" style="color: #7db88a; font-weight: 500;">
+                We'd love to hear from you!
+            </p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <section id="contact" class="py-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <p class="section-tag" style="color: var(--green-deep); font-weight: bold;">Get in Touch</p>
+                    <h2 class="section-title" style="color: var(--brown); font-family: 'Playfair Display', serif;">Order or Say Hello</h2>
+                    <div class="section-divider mx-auto" style="width: 50px; height: 3px; background-color: var(--pink-deep); margin-top: 10px;"></div>
+                </div>
+                
+                <div class="row gy-5 align-items-start">
+                    
+                    <div class="col-lg-7">
+                        <form class="contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="fw-bold mb-2">Full Name</label>
+                                    <input type="text" class="form-control p-3" placeholder="Your name"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="fw-bold mb-2">Email Address</label>
+                                    <input type="email" class="form-control p-3" placeholder="you@example.com"/>
+                                </div>
+                                <div class="col-12">
+                                    <label class="fw-bold mb-2 mt-2">Phone Number</label>
+                                    <input type="tel" class="form-control p-3" placeholder="+91 98765 43210"/>
+                                </div>
+                                <div class="col-12">
+                                    <label class="fw-bold mb-2 mt-2">Type of Cake</label>
+                                    <select class="form-select p-3">
+                                        <option value="">Select a category</option>
+                                        <option>🔥 Trending / Signature</option>
+                                        <option>🎨 Theme Cake</option>
+                                        <option>💍 Wedding Cake</option>
+                                        <option>✨ Custom Cake</option>
+                                        <option>🧁 Cupcakes</option>
+                                        <option>🍰 Pastries</option>
+                                        <option>🌸 Seasonal Special</option>
+                                        <option>🎂 3D-Cakes</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="fw-bold mb-2 mt-2">Your Message / Requirements</label>
+                                    <textarea class="form-control p-3" rows="4" placeholder="Describe your cake, occasion, date, serving size, dietary preferences..."></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="button" class="btn w-100 py-3 rounded-pill" style="background-color: var(--pink-deep); color: white; font-weight: bold;" onclick="alert('Message sent! We\'ll be in touch within 2 hours 🌸')">
+                                        <i class="bi bi-send me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="contact-info-card p-4 shadow-sm" style="background-color: var(--pink-light); border-radius: 15px;">
+                            
+                            <div class="text-center mb-4">
+                                <img src="{% static 'pic1.jpeg' %}" alt="Dreamy Bites Logo" style="width: 180px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            </div>
+
+                            <h4 class="mb-4 text-center" style="color:var(--brown); font-family: 'Playfair Display', serif;">Find Us</h4>
+                            
+                            <div class="contact-info-item d-flex mb-3">
+                                <div class="contact-icon">
+                                    <img src="{% static 'icon1.png'%}" alt="Icon" style="width:30px; height:30px; border-radius:50%; margin-right:0px;">
+
+                                </div>
+                                <div>
+                                    <strong style="color: var(--text);">Our Bakery</strong><br>
+                                    <small class="text-muted">42 Park Street, Elgin, Kolkata – 700016, West Bengal</small>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item d-flex mb-3">
+                               <div class="contact-icon">
+                                    <img src="{% static 'icon2.png'%}" alt="Icon" style="width:30px; height:30px; border-radius:50%; margin-right:0px;">
+
+                                </div>
+                                <div>
+                                    <strong style="color: var(--text);">Call Us</strong><br>
+                                    <small class="text-muted">
+                                        <ul class="list-unstyled mb-0 mt-1">
+                                            <li>+91 7439425394</li>
+                                            <li>+91 7478819454</li>
+                                            <li>+91 8515097107</li>
+                                            <li>+91 8961975459</li>
+                                        </ul>
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item d-flex mb-3">
+                                <div class="contact-icon">
+                                    <img src="{% static 'icon3.png'%}" alt="Icon" style="width:30px; height:30px; border-radius:50%; margin-right:0px;">
+
+                                </div>
+                                <div>
+                                    <strong style="color: var(--text);">Email Us</strong><br>
+                                    <small class="text-muted">hello@dreamybites.in</small>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-info-item d-flex mb-0">
+                                <div class="contact-icon">
+                                    <img src="{% static 'icon4.png'%}" alt="Icon" style="width:30px; height:30px; border-radius:50%; margin-right:0px;">
+
+                                </div>
+                                <div>
+                                    <strong style="color: var(--text);">Opening Hours</strong><br>
+                                    <small class="text-muted">Mon–Sat 9am–9pm · Sat 9am–6pm · Sun 10am–7pm</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}

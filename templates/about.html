@@ -1,41 +1,681 @@
-
 {% extends 'base.html' %}
 {% load static %}
 
 {% block title %}About Us - Dreamy Bites{% endblock %}
 
 {% block content %}
-<div class="page-breadcrumb">
+
+<style>
+  /* ── Hero Banner ── */
+  .about-hero {
+    background: linear-gradient(135deg, var(--pink-light) 0%, #fff9f0 50%, var(--green-light) 100%);
+    padding: 90px 0 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,182,193,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .about-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(180,230,180,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .about-hero-badge {
+    display: inline-block;
+    background: var(--pink-light);
+    color: var(--pink-deep);
+    border: 1.5px solid var(--pink);
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .about-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .about-hero-title em {
+    font-style: italic;
+    color: var(--pink-deep);
+  }
+  .about-hero-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 520px;
+  }
+  .hero-emoji-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-emoji-circle {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-light), #fff5e6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 20px 60px rgba(220,120,140,0.25);
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+  }
+  .hero-emoji-circle .badge-float {
+    position: absolute;
+    background: #fff;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: .78rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    color: var(--brown);
+    white-space: nowrap;
+  }
+  .hero-emoji-circle .badge-float.top  { top: 14px;  right: -10px; }
+  .hero-emoji-circle .badge-float.mid  { bottom: 40px; left: -20px; }
+  .hero-emoji-circle .badge-float.bot  { bottom: 10px; right: 0px;  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+  }
+
+  /* ── Timeline / Story ── */
+  .story-section { background: #fff; padding: 80px 0; }
+  .story-timeline { position: relative; padding-left: 40px; }
+  .story-timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--pink-deep), var(--green-deep));
+    border-radius: 3px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -34px; top: 4px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--pink-deep);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem;
+  }
+  .timeline-dot.green { background: var(--green-deep); box-shadow: 0 0 0 3px var(--green-light); }
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: var(--pink-deep);
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .timeline-year.green { color: var(--green-deep); }
+  .timeline-title { font-weight: 700; color: var(--brown); margin-bottom: 4px; font-size: 1.05rem; }
+  .timeline-desc  { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+
+  /* ── Values / Feature Cards ── */
+  .values-section {
+    background: var(--pink-light);
+    padding: 80px 0;
+  }
+  .value-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 36px 28px;
+    height: 100%;
+    transition: transform .25s, box-shadow .25s;
+    border: none;
+    text-align: center;
+  }
+  .value-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+  .value-icon {
+    width: 72px; height: 72px;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 20px;
+  }
+  .value-icon.pink  { background: var(--pink-light); }
+  .value-icon.green { background: var(--green-light); }
+  .value-icon.peach { background: #fde8d8; }
+  .value-icon.gold  { background: #fff8e0; }
+  .value-card h5 { font-weight: 700; color: var(--brown); margin-bottom: 10px; font-size: 1.05rem; }
+  .value-card p  { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0; }
+
+  /* ── Team Section ── */
+  .team-section { background: var(--green-light); padding: 80px 0; }
+  .team-card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    text-align: center;
+    height: 100%;
+  }
+  .team-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+  .team-avatar-wrap {
+    background: linear-gradient(135deg, var(--pink-light), #fff5e6);
+    padding: 32px 0 24px;
+    font-size: 5rem;
+    line-height: 1;
+  }
+  .team-card .card-body { padding: 22px 20px 28px; }
+  .team-name { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--brown); font-size: 1.1rem; margin-bottom: 4px; }
+  .team-role { color: var(--pink-deep); font-size: .82rem; font-weight: 600; margin-bottom: 10px; }
+  .team-bio  { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+
+  /* ── Mission Banner ── */
+  .mission-banner {
+    background: linear-gradient(135deg, var(--pink-deep) 0%, #d46b8a 100%);
+    padding: 70px 0;
+    text-align: center;
+  }
+  .mission-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .mission-banner p { color: rgba(255,255,255,.88); font-size: 1.05rem; line-height: 1.8; max-width: 620px; margin: 0 auto 30px; }
+  .btn-mission {
+    background: #fff;
+    color: var(--pink-deep);
+    border-radius: 50px;
+    padding: 13px 36px;
+    font-weight: 700;
+    font-size: .95rem;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-mission:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(0,0,0,.15); color: var(--pink-deep); }
+
+  /* ── Testimonials ── */
+  .about-testi { background: #fff; padding: 80px 0; }
+  .testi-card  {
+    background: var(--pink-light);
+    border-radius: 20px;
+    padding: 30px 26px;
+    height: 100%;
+    border: none;
+  }
+  .stars { color: var(--pink-deep); font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 14px; }
+  .testi-quote { color: var(--text); font-size: .93rem; line-height: 1.75; font-style: italic; margin-bottom: 18px; }
+  .testi-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--pink-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .testi-author { font-weight: 700; color: var(--brown); font-size: .92rem; }
+
+  /* ── Awards Strip ── */
+  .awards-strip {
+    background: var(--green-light);
+    padding: 40px 0;
+    border-top: 2px dashed rgba(0,0,0,.06);
+    border-bottom: 2px dashed rgba(0,0,0,.06);
+  }
+  .award-item { text-align: center; padding: 10px 0; }
+  .award-icon { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+  .award-label { font-weight: 700; color: var(--brown); font-size: .88rem; }
+  .award-sub   { color: var(--muted); font-size: .78rem; }
+
+  /* ── CTA ── */
+  .about-cta {
+    background: linear-gradient(135deg, #fff9f0 0%, var(--green-light) 100%);
+    padding: 80px 0;
+    text-align: center;
+  }
+  .btn-hero-primary {
+    background: var(--pink-deep);
+    color: #fff;
+    border-radius: 50px;
+    padding: 13px 36px;
+    font-weight: 700;
+    font-size: .95rem;
+    border: none;
+    transition: background .2s, transform .2s;
+    display: inline-block;
+  }
+  .btn-hero-primary:hover { background: var(--pink); transform: scale(1.04); color: #fff; }
+  .btn-hero-outline {
+    background: transparent;
+    color: var(--pink-deep);
+    border: 2.5px solid var(--pink-deep);
+    border-radius: 50px;
+    padding: 11px 34px;
+    font-weight: 700;
+    font-size: .95rem;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-hero-outline:hover { background: var(--pink-deep); color: #fff; }
+
+  /* section common */
+  .section-tag {
+    font-weight: 700;
+    font-size: .82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink-deep);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    color: var(--brown);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .section-divider {
+    width: 60px; height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--pink-deep), var(--green-deep));
+    margin-top: 10px;
+  }
+</style>
+
+
+<!-- ══════════════════════════════════════
+     HERO BANNER
+══════════════════════════════════════ -->
+<section class="about-hero">
   <div class="container">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="home.html"><i class="bi bi-house me-1"></i>Home</a></li>
-      <li class="breadcrumb-item active">About Us</li>
-    </ol>
-  </div>
-  </div>
-  <div class="contact-banner text-center py-5 mb-5 shadow-sm" style="background: linear-gradient(135deg, #e6f4e8 0%, #fce8ef 100%); border-bottom: 2px solid #f2b5c8;">
-        <div class="container">
-            <h1 class="display-4 fw-bold mb-0" style="color: #6b4c3b; font-family: 'Playfair Display', serif; letter-spacing: 2px;">
-                About Us
-            </h1>
-            <p class="lead mt-2 mb-0" style="color: #7db88a; font-weight: 500;">
-                Let's look at our Story!
-            </p>
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <span class="about-hero-badge">🎂 Est. 2016 &nbsp;·&nbsp; Kolkata's Favourite Bakery</span>
+        <h1 class="about-hero-title">
+          Sweet Beginnings &amp; <em>Sweeter Stories</em>
+        </h1>
+        <p class="about-hero-sub">
+          We're more than a bakery — we're memory-makers. Every cake that leaves
+          our kitchen carries a piece of our heart, a sprinkle of joy, and the
+          promise of a perfect celebration.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{% url 'shop' %}" class="btn-hero-primary text-decoration-none">Explore Our Cakes</a>
+          <a href="{% url 'contact' %}" class="btn-hero-outline text-decoration-none">Get in Touch</a>
         </div>
-    </div>
-<section class="py-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-6">
-                <h1 class="display-4 fw-bold">About Our Bakery</h1>
-                <p class="lead">Handcrafted artisan cakes made with love in the heart of Kolkata.</p>
-                <p>We started Dreamy Bites with a simple mission: to bring a touch of sweetness to every celebration in Kolkata, from Park Street to Salt Lake...</p>
-            </div>
-            <div class="col-lg-6">
-                <!-- Replace with an actual image in your static folder -->
-                <img src="{% static 'images/about-cake.jpg' %}" class="img-fluid rounded shadow" alt="Dreamy Bites Cake">
-            </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-emoji-wrap">
+          <div class="hero-emoji-circle">
+            🎂
+            <span class="badge-float top">🌸 Handcrafted Daily</span>
+            <span class="badge-float mid">⭐ 4.9 Rating</span>
+            <span class="badge-float bot">🏆 Award Winning</span>
+          </div>
         </div>
+      </div>
+
     </div>
+  </div>
 </section>
+
+
+<!-- ══════════════════════════════════════
+     QUICK STATS
+══════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="row text-center gy-3">
+      <div class="col-6 col-md-3 stat-item"><h3>2016</h3><p>Founded in Kolkata</p></div>
+      <div class="col-6 col-md-3 stat-item"><h3>12K+</h3><p>Cakes Delivered</p></div>
+      <div class="col-6 col-md-3 stat-item"><h3>200+</h3><p>Unique Flavours</p></div>
+      <div class="col-6 col-md-3 stat-item"><h3>98%</h3><p>Happy Customers</p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     OUR STORY — TIMELINE
+══════════════════════════════════════ -->
+<section class="story-section">
+  <div class="container">
+    <div class="row gy-5 align-items-start">
+
+      <!-- Left: Intro -->
+      <div class="col-lg-5">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Baked with Passion, Served with Love</h2>
+        <div class="section-divider mb-4"></div>
+        <p style="color:var(--muted);line-height:1.85;">
+          Founded in 2016 by pastry chef <strong style="color:var(--brown);">Ananya Bose</strong>,
+          Dreamy Bites began as a tiny home bakery tucked into the heart of Kolkata. Armed with
+          her grandmother's recipes and a relentless eye for beauty, Ananya turned a domestic
+          kitchen into one of the city's most beloved confectionery destinations.
+        </p>
+        <p style="color:var(--muted);line-height:1.85;" class="mt-3">
+          Today we serve thousands of celebrations every year — weddings, birthdays, anniversaries,
+          and quiet Sundays — but our core promise has never changed: every cake is made by hand,
+          with premium ingredients, and delivered with a smile.
+        </p>
+        <div class="d-flex gap-4 mt-4">
+          <div>
+            <h4 style="color:var(--pink-deep);font-family:'Playfair Display',serif">4.9★</h4>
+            <small class="text-muted">Google Reviews</small>
+          </div>
+          <div style="border-left:2px solid var(--pink-light);padding-left:16px;">
+            <h4 style="color:var(--green-deep);font-family:'Playfair Display',serif">8+</h4>
+            <small class="text-muted">Years of Sweetness</small>
+          </div>
+          <div style="border-left:2px solid var(--pink-light);padding-left:16px;">
+            <h4 style="color:var(--pink-deep);font-family:'Playfair Display',serif">2</h4>
+            <small class="text-muted">Food Awards Won</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Timeline -->
+      <div class="col-lg-6 offset-lg-1">
+        <div class="story-timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-dot">🌱</div>
+            <div class="timeline-year">2016</div>
+            <div class="timeline-title">Where It All Began</div>
+            <p class="timeline-desc">Ananya bakes her first custom cake for a neighbour's anniversary in her Park Street apartment. Word spreads fast.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot green">🏠</div>
+            <div class="timeline-year green">2018</div>
+            <div class="timeline-title">First Studio Kitchen</div>
+            <p class="timeline-desc">Demand outgrows the apartment. Dreamy Bites opens its first dedicated studio kitchen in Elgin, Kolkata.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot">🎨</div>
+            <div class="timeline-year">2020</div>
+            <div class="timeline-title">Custom Cake Artistry</div>
+            <p class="timeline-desc">A viral Instagram reel of a hand-painted floral wedding cake earns Dreamy Bites 50K new followers overnight.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot green">🏆</div>
+            <div class="timeline-year green">2023</div>
+            <div class="timeline-title">Award-Winning Bakery</div>
+            <p class="timeline-desc">Best Artisan Bakery — Kolkata Food Awards 2023 &amp; 2024. The city officially declared us its sweetest secret.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot">🚀</div>
+            <div class="timeline-year">Today</div>
+            <div class="timeline-title">Dreamy &amp; Growing</div>
+            <p class="timeline-desc">12,000+ cakes delivered, a full online shop, same-day delivery, and still baking every single cake by hand.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     OUR VALUES / FEATURE CARDS
+══════════════════════════════════════ -->
+<section class="values-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-tag">Why Dreamy Bites?</p>
+      <h2 class="section-title">The Promises We Keep</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon pink">🌿</div>
+          <h5>100% Natural</h5>
+          <p>No artificial colours, no preservatives — ever. Only the finest seasonal ingredients make it into our kitchen.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon green">🎨</div>
+          <h5>Custom Designs</h5>
+          <p>From simple elegance to showstopping sculptures — every design is tailored to your vision, down to the last petal.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon peach">🚚</div>
+          <h5>Same-Day Delivery</h5>
+          <p>Fresh cakes delivered right to your door across Kolkata. Order by noon for same-day arrival.</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon gold">🏆</div>
+          <h5>Award Winning</h5>
+          <p>Best Artisan Bakery — Kolkata Food Awards 2023 &amp; 2024. Recognised for craft, creativity, and consistent excellence.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     MISSION BANNER
+══════════════════════════════════════ -->
+<div class="mission-banner">
+  <div class="container">
+    <h2>"Making Every Occasion Sweeter, <em style="font-style:italic;">One Slice at a Time</em>"</h2>
+    <p>
+      Our mission is simple: to bake moments worth remembering. Whether it's a two-tier birthday cake or
+      a grand five-tier wedding masterpiece, we pour the same care, creativity, and love into every order.
+    </p>
+    <a href="{% url 'shop' %}" class="btn-mission text-decoration-none">Browse Our Menu 🎂</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MEET THE TEAM
+══════════════════════════════════════ -->
+<section class="team-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-tag">The Dreamers</p>
+      <h2 class="section-title">Meet Our Talented Team</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <div class="team-avatar-wrap">👩‍🍳</div>
+          <div class="card-body">
+            <div class="team-name">Ananya Bose</div>
+            <div class="team-role">Founder &amp; Head Pastry Chef</div>
+            <p class="team-bio">8+ years of artisan baking mastery. Le Cordon Bleu trained, Kolkata born and bred. Her sugar flowers are pure edible poetry.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <div class="team-avatar-wrap" style="background:linear-gradient(135deg,var(--green-light),#f0fff4)">🧑‍🎨</div>
+          <div class="card-body">
+            <div class="team-name">Rohan Mitra</div>
+            <div class="team-role">Cake Design Artist</div>
+            <p class="team-bio">A fine-arts graduate who discovered his true canvas was buttercream. Rohan's sculpted cakes have been featured in Vogue India.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <div class="team-avatar-wrap" style="background:linear-gradient(135deg,#fde8d8,#fff5e6)">👩‍💼</div>
+          <div class="card-body">
+            <div class="team-name">Preethi Nair</div>
+            <div class="team-role">Operations &amp; Delivery Head</div>
+            <p class="team-bio">The logistical heartbeat of Dreamy Bites. Preethi ensures every cake reaches you on time, in perfect condition, always.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <div class="team-avatar-wrap" style="background:linear-gradient(135deg,#fff8e0,#fff5e6)">🧑‍🔬</div>
+          <div class="card-body">
+            <div class="team-name">Siddharth Roy</div>
+            <div class="team-role">Flavour Development</div>
+            <p class="team-bio">Our resident flavour scientist. Sid is responsible for cult favourites like the Matcha Bliss and the Diwali Gold saffron cake.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     AWARDS STRIP
+══════════════════════════════════════ -->
+<div class="awards-strip">
+  <div class="container">
+    <div class="row text-center gy-3 align-items-center">
+      <div class="col-6 col-md-3 award-item">
+        <span class="award-icon">🏆</span>
+        <div class="award-label">Best Artisan Bakery</div>
+        <div class="award-sub">Kolkata Food Awards 2023</div>
+      </div>
+      <div class="col-6 col-md-3 award-item">
+        <span class="award-icon">🥇</span>
+        <div class="award-label">Best Artisan Bakery</div>
+        <div class="award-sub">Kolkata Food Awards 2024</div>
+      </div>
+      <div class="col-6 col-md-3 award-item">
+        <span class="award-icon">⭐</span>
+        <div class="award-label">4.9 Star Rating</div>
+        <div class="award-sub">500+ Google Reviews</div>
+      </div>
+      <div class="col-6 col-md-3 award-item">
+        <span class="award-icon">🌸</span>
+        <div class="award-label">Featured in Vogue India</div>
+        <div class="award-sub">Custom Cake Design 2023</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section class="about-testi">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-tag">Love Notes</p>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"The wedding cake was an absolute masterpiece. Every guest was speechless — it tasted even better than it looked!"</p>
+          <div class="d-flex align-items-center">
+            <div class="testi-avatar">👰</div>
+            <div>
+              <div class="testi-author">Priya Sharma</div>
+              <small class="text-muted">Wedding Cake Client</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"Ordered the unicorn theme cake for my daughter's birthday. She was over the moon! Delivery was on time and packaging was perfect."</p>
+          <div class="d-flex align-items-center">
+            <div class="testi-avatar">🙋</div>
+            <div>
+              <div class="testi-author">Riya Dasgupta</div>
+              <small class="text-muted">Theme Cake Order</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"The matcha bliss cake is unlike anything else in Kolkata. Subtle, elegant, and absolutely divine. Already on my 4th order!"</p>
+          <div class="d-flex align-items-center">
+            <div class="testi-avatar">🧑</div>
+            <div>
+              <div class="testi-author">Arjun Mehta</div>
+              <small class="text-muted">Regular Customer</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════ -->
+<section class="about-cta">
+  <div class="container">
+    <p class="section-tag">Ready to Celebrate?</p>
+    <h2 class="section-title">Let's Bake Something Magical Together 🌸</h2>
+    <p style="color:var(--muted);max-width:500px;margin:14px auto 32px;line-height:1.8;">
+      Whether you have a clear vision or just a craving — we're here to turn your sweetest ideas
+      into a cake that'll be talked about long after the last slice is gone.
+    </p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="{% url 'shop' %}" class="btn-hero-primary text-decoration-none">Order a Cake</a>
+      <a href="{% url 'contact' %}" class="btn-hero-outline text-decoration-none">Request Custom Order</a>
+    </div>
+  </div>
+</section>
+
+
 {% endblock %}
