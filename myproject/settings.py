@@ -64,6 +64,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'myapp.context_processors.cart_context',
             ],
         },
     },
@@ -130,12 +131,33 @@ STATIC_URL = 'static/'
 
 # We removed 'myapp/' because the folder is now in the main directory
 STATICFILES_DIRS = [
-    BASE_DIR / 'static', 
+    BASE_DIR / 'static/', 
 ]
+STATIC_ROOT=BASE_DIR / 'staticfiles'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-AUTH_USER_MODEL='myapp.CustomUser'
+#AUTH_USER_MODEL='myapp.CustomUser'
+
+#LOGIN_URL = "login"
+#LOGIN_REDIRECT_URL = "dashboard"
+
+AUTH_USER_MODEL = 'myapp.CustomUser'  # replace yourapp
+
+LOGIN_URL          = '/login/'
+LOGIN_REDIRECT_URL = '/dashboard/'
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DEBUG = True
+
+MEDIA_URL  = '/media/'
+MEDIA_ROOT = BASE_DIR
+
+# Razorpay Configuration
+# Replace these with your actual Razorpay Test or Live keys
+RAZORPAY_API_KEY = 'rzp_test_SpGqCQbUXtPXWL'
+RAZORPAY_API_SECRET = 'o2CKVrUK0FNiPbKrnjJZ0O5i'

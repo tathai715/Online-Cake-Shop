@@ -1,0 +1,1540 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}My Dashboard – Dreamy Bites{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ============================================================
+   Pétale / Dreamy Bites — User Dashboard Styles
+   Append this block to cakeshop.css
+   All colors use the same :root variables as the main site
+   ============================================================ */
+
+
+/* ══════════════════════════════════════════
+   DASHBOARD LAYOUT
+══════════════════════════════════════════ */
+.dashboard-section {
+  padding: 48px 0 80px;
+  background: var(--cream);
+  min-height: 80vh;
+}
+
+
+/* ══════════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════════ */
+.dash-sidebar {
+  position: sticky;
+  top: 70px;
+}
+
+/* ── Profile Card ── */
+.dash-profile-card {
+  background: linear-gradient(135deg, var(--pink-light), var(--green-light));
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 20px rgba(232, 145, 176, .12);
+}
+
+.dash-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(232, 145, 176, .3);
+}
+
+.dash-profile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.dash-profile-email {
+  font-size: .78rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.dash-member-badge {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--brown);
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+/* ── Nav Card ── */
+.dash-nav-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .06);
+}
+
+.dash-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dash-nav-list li {
+  margin-bottom: 2px;
+}
+
+.dash-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background .2s, color .2s;
+  text-decoration: none;
+}
+
+.dash-nav-link:hover {
+  background: var(--pink-light);
+  color: var(--pink-deep);
+  text-decoration: none;
+}
+
+.dash-nav-link.active {
+  background: var(--pink-deep);
+  color: #fff;
+  font-weight: 600;
+}
+
+.dash-nav-badge {
+  margin-left: auto;
+  background: var(--green-light);
+  color: var(--green-deep);
+  border-radius: 20px;
+  padding: 1px 9px;
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.dash-nav-link.active .dash-nav-badge {
+  background: rgba(255, 255, 255, .25);
+  color: #fff;
+}
+
+.dash-nav-divider {
+  border-top: 1px solid var(--pink-light);
+  margin: 8px 6px;
+}
+
+.dash-nav-logout {
+  color: #e05c5c;
+}
+.dash-nav-logout:hover {
+  background: #fde8e8;
+  color: #c03030;
+}
+
+
+/* ══════════════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════════════ */
+.dash-tab {
+  display: none;
+}
+.dash-tab.active {
+  display: block;
+}
+
+
+/* ══════════════════════════════════════════
+   SECTION HEADER
+══════════════════════════════════════════ */
+.dash-section-header {
+  margin-bottom: 24px;
+}
+
+.dash-page-title {
+  font-size: 1.55rem;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.dash-page-sub {
+  font-size: .88rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+
+/* ══════════════════════════════════════════
+   STAT CARDS
+══════════════════════════════════════════ */
+.dash-stat-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .06);
+  transition: transform .2s;
+}
+.dash-stat-card:hover { transform: translateY(-3px); }
+
+.dash-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin: 0 auto 10px;
+}
+
+.dash-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.dash-stat-label {
+  font-size: .75rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+
+/* ══════════════════════════════════════════
+   GENERIC DASHBOARD CARD
+══════════════════════════════════════════ */
+.dash-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .06);
+}
+
+.dash-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--pink-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.dash-card-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .82rem;
+  color: var(--pink-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+.dash-card-link:hover { color: var(--green-deep); }
+
+.dash-card-body {
+  padding: 16px 20px;
+}
+
+
+/* ══════════════════════════════════════════
+   ORDER ROWS
+══════════════════════════════════════════ */
+.dash-order-row,
+.dash-order-row-full {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--pink-light);
+}
+
+.dash-order-row:last-child,
+.dash-order-row-full:last-child {
+  border-bottom: none;
+}
+
+.dash-order-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.dash-order-info { flex: 1; min-width: 0; }
+
+.dash-order-name {
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-order-meta {
+  font-size: .76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.dash-order-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dash-order-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+/* Status badges */
+.dash-status {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: .04em;
+}
+
+.dash-status.delivered {
+  background: var(--green-light);
+  color: var(--green-deep);
+}
+
+.dash-status.processing {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.dash-status.cancelled {
+  background: #fde8e8;
+  color: #c03030;
+}
+
+/* Reorder button */
+.dash-reorder-btn {
+  background: var(--pink-light);
+  color: var(--pink-deep);
+  border: none;
+  border-radius: 14px;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.dash-reorder-btn:hover {
+  background: var(--pink-deep);
+  color: #fff;
+}
+
+/* Cancel order button */
+.dash-cancel-btn {
+  background: #fde8e8;
+  color: #c03030;
+  border: none;
+  border-radius: 14px;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.dash-cancel-btn:hover {
+  background: #c03030;
+  color: #fff;
+}
+
+/* Cancel confirmation modal */
+.cancel-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay .2s ease;
+}
+.cancel-modal-overlay.show { display: flex; }
+@keyframes fadeInOverlay {
+  from { opacity:0; } to { opacity:1; }
+}
+.cancel-modal-box {
+  background: #fff;
+  border-radius: 22px;
+  padding: 36px 32px;
+  max-width: 420px;
+  width: 92%;
+  box-shadow: 0 12px 48px rgba(0,0,0,.18);
+  text-align: center;
+  animation: slideUpModal .25s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideUpModal {
+  from { transform: translateY(30px); opacity:0; }
+  to   { transform: translateY(0);    opacity:1; }
+}
+.cancel-modal-icon {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+.cancel-modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.cancel-modal-sub {
+  font-size: .88rem;
+  color: var(--muted);
+  margin-bottom: 26px;
+  line-height: 1.55;
+}
+.cancel-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.cancel-modal-yes {
+  background: #c03030;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 28px;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+.cancel-modal-yes:hover { background: #a02020; }
+.cancel-modal-no {
+  background: var(--pink-light);
+  color: var(--brown);
+  border: none;
+  border-radius: 14px;
+  padding: 10px 28px;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+.cancel-modal-no:hover { background: var(--pink); }
+
+
+
+/* ══════════════════════════════════════════
+   ORDER FILTER PILLS
+══════════════════════════════════════════ */
+.dash-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dash-filter-pill {
+  background: #fff;
+  border: 2px solid var(--pink-light);
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+}
+.dash-filter-pill:hover,
+.dash-filter-pill.active {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: #fff;
+}
+
+
+/* ══════════════════════════════════════════
+   QUICK ACTION BUTTONS
+══════════════════════════════════════════ */
+.dash-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+  background: var(--pink-light);
+  border-radius: 16px;
+  color: var(--brown);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+  gap: 4px;
+}
+.dash-quick-btn i {
+  font-size: 1.5rem;
+  color: var(--pink-deep);
+}
+.dash-quick-btn:hover {
+  background: var(--pink);
+  transform: translateY(-2px);
+  color: var(--brown);
+  text-decoration: none;
+}
+
+
+
+/* ══════════════════════════════════════════
+   ADDRESS CARDS
+══════════════════════════════════════════ */
+.dash-address-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .06);
+  border: 2px solid transparent;
+  height: 100%;
+  transition: border-color .2s;
+}
+
+.dash-address-card.default {
+  border-color: var(--pink-deep);
+}
+
+.dash-addr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dash-addr-type {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.dash-default-badge {
+  background: var(--pink-deep);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.dash-addr-name {
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.dash-addr-line {
+  font-size: .84rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+  line-height: 1.5;
+}
+
+.dash-addr-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-addr-btn {
+  background: var(--pink-light);
+  color: var(--pink-deep);
+  border: none;
+  border-radius: 14px;
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.dash-addr-btn:hover {
+  background: var(--pink-deep);
+  color: #fff;
+}
+.dash-addr-btn.danger {
+  background: #fde8e8;
+  color: #c03030;
+}
+.dash-addr-btn.danger:hover {
+  background: #c03030;
+  color: #fff;
+}
+
+/* Add address button */
+.dash-add-addr-btn {
+  background: transparent;
+  border: 2px dashed var(--pink-deep);
+  color: var(--pink-deep);
+  border-radius: 14px;
+  font-size: .88rem;
+  font-weight: 600;
+  padding: 12px 26px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.dash-add-addr-btn:hover {
+  background: var(--pink-light);
+}
+
+
+/* ══════════════════════════════════════════
+   RESPONSIVE TWEAKS
+══════════════════════════════════════════ */
+@media (max-width: 991px) {
+  .dash-sidebar { position: static; }
+  .dash-profile-card { padding: 20px; }
+}
+
+@media (max-width: 576px) {
+  .dash-order-right { align-items: flex-start; }
+  .dash-stat-val { font-size: 1.2rem; }
+  .dash-page-title { font-size: 1.3rem; }
+}
+</style>
+<!-- ══════════════════════════════════════
+     BREADCRUMB
+══════════════════════════════════════ -->
+<div class="page-breadcrumb">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}"><i class="bi bi-house me-1"></i>Home</a></li>
+      <li class="breadcrumb-item active">My Dashboard</li>
+    </ol>
+  </div>
+</div>
+
+<section class="dashboard-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ══════════ SIDEBAR ══════════ -->
+      <div class="col-lg-3">
+        <div class="dash-sidebar">
+
+          <!-- Profile card -->
+          <div class="dash-profile-card">
+            <div class="dash-avatar">
+              {{ user.first_name.0|upper|default:user.username.0|upper }}{{ user.last_name.0|upper }}
+            </div>
+            <div class="dash-profile-name">
+              {{ user.get_full_name|default:user.username }}
+            </div>
+            <div class="dash-profile-email">{{ user.email }}</div>
+            <div class="dash-member-badge">
+              🌸 Member since {{ user.date_joined|date:"Y" }}
+            </div>
+          </div>
+
+          <!-- Nav -->
+          <div class="dash-nav-card">
+            <ul class="dash-nav-list">
+              <li>
+                <a href="?tab=overview"
+                   class="dash-nav-link {% if active_tab == 'overview' %}active{% endif %}">
+                  <i class="bi bi-grid me-2"></i>Overview
+                </a>
+              </li>
+              <li>
+                <a href="?tab=orders"
+                   class="dash-nav-link {% if active_tab == 'orders' %}active{% endif %}">
+                  <i class="bi bi-bag-heart me-2"></i>My Orders
+                  <span class="dash-nav-badge">{{ stats.total_orders }}</span>
+                </a>
+              </li>
+              <li>
+                <a href="?tab=cart"
+                   class="dash-nav-link {% if active_tab == 'cart' %}active{% endif %}">
+                  <i class="bi bi-cart me-2"></i>My Cart
+                  <span class="dash-nav-badge">{{ stats.cart_count }}</span>
+                </a>
+              </li>
+              <li>
+                <a href="?tab=profile"
+                   class="dash-nav-link {% if active_tab == 'profile' %}active{% endif %}">
+                  <i class="bi bi-person me-2"></i>Edit Profile
+                </a>
+              </li>
+              <li>
+                <a href="?tab=password"
+                   class="dash-nav-link {% if active_tab == 'password' %}active{% endif %}">
+                  <i class="bi bi-lock me-2"></i>Change Password
+                </a>
+              </li>
+              <li class="dash-nav-divider"></li>
+              <li>
+                <a href="{% url 'logout' %}" class="dash-nav-link dash-nav-logout">
+                  <i class="bi bi-box-arrow-right me-2"></i>Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══════════ MAIN ══════════ -->
+      <div class="col-lg-9">
+
+        <!-- ─── OVERVIEW ─── -->
+        {% if active_tab == 'overview' %}
+        <div class="dash-section-header">
+          <h2 class="dash-page-title">
+            Welcome back, {{ user.first_name|default:user.username }} 🎂
+          </h2>
+          <p class="dash-page-sub">Here's a quick look at your account activity.</p>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon" style="background:var(--pink-light);color:var(--pink-deep)">
+                <i class="bi bi-bag-heart"></i>
+              </div>
+              <div class="dash-stat-val">{{ stats.total_orders }}</div>
+              <div class="dash-stat-label">Total Orders</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon" style="background:var(--green-light);color:var(--green-deep)">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div class="dash-stat-val">{{ stats.delivered }}</div>
+              <div class="dash-stat-label">Delivered</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon" style="background:#fde8d8;color:#c8956c">
+                <i class="bi bi-cart"></i>
+              </div>
+              <div class="dash-stat-val">{{ stats.cart_count }}</div>
+              <div class="dash-stat-label">Cart Items</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon" style="background:var(--pink-light);color:var(--pink-deep)">
+                <i class="bi bi-currency-rupee"></i>
+              </div>
+              <div class="dash-stat-val">₹{{ stats.total_spent }}</div>
+              <div class="dash-stat-label">Total Spent</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="dash-card mb-4">
+          <div class="dash-card-header">
+            <span>Recent Orders</span>
+            <a href="?tab=orders" class="dash-card-link">View all →</a>
+          </div>
+          <div class="dash-card-body">
+            {% for order in recent_orders %}
+            <div class="dash-order-row">
+              <div class="dash-order-img bg-pink">
+                {% if order.product.p_img %}
+                  <img src="{{ order.product.p_img.url }}"
+                       style="width:100%;height:100%;object-fit:cover;border-radius:12px;"
+                       alt="{{ order.product.title }}"/>
+                {% else %}🎂{% endif %}
+              </div>
+              <div class="dash-order-info">
+                <div class="dash-order-name">{{ order.product.title }}</div>
+                <div class="dash-order-meta">Qty: {{ order.quantity }} · {{ order.date_ordered|date:"d M Y" }}</div>
+              </div>
+              <div class="dash-order-right">
+                <div class="dash-order-price">₹ {{ order.quantity|floatformat:0 }} × ₹{{ order.product.price }}</div>
+                <span class="dash-status
+                  {% if order.payment_status == 'delivered' %}delivered
+                  {% elif order.payment_status == 'cancelled' %}cancelled
+                  {% else %}processing{% endif %}">
+                  {{ order.payment_status|capfirst }}
+                </span>
+              </div>
+            </div>
+            {% empty %}
+            <p style="color:var(--muted);text-align:center;padding:20px 0;">
+              No orders yet. <a href="{% url 'shop' %}" style="color: var(--pink-deep);">Browse our cakes</a> 🎂
+            </p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dash-card">
+          <div class="dash-card-header"><span>Quick Actions</span></div>
+          <div class="dash-card-body">
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <a href="{% url 'shop' %}" class="dash-quick-btn">
+                  <i class="bi bi-shop mb-2"></i><span>Browse Shop</span>
+                </a>
+              </div>
+              <div class="col-sm-4">
+                <a href="{% url 'contact' %}" class="dash-quick-btn">
+                  <i class="bi bi-palette mb-2"></i><span>Custom Order</span>
+                </a>
+              </div>
+              <div class="col-sm-4">
+                <a href="?tab=orders" class="dash-quick-btn">
+                  <i class="bi bi-clock-history mb-2"></i><span>Order History</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- ─── ORDERS ─── -->
+        {% if active_tab == 'orders' %}
+        <div class="dash-section-header">
+          <h2 class="dash-page-title">My Orders</h2>
+          <p class="dash-page-sub">Track and manage all your cake orders.</p>
+        </div>
+
+        <!-- Status filter pills -->
+        <div class="dash-filter-bar mb-3">
+          <a href="?tab=orders&status=all"
+             class="dash-filter-pill {% if status_filter == 'all' or not status_filter %}active{% endif %}">
+            All
+          </a>
+          <a href="?tab=orders&status=delivered"
+             class="dash-filter-pill {% if status_filter == 'delivered' %}active{% endif %}">
+            Delivered
+          </a>
+          <a href="?tab=orders&status=processing"
+             class="dash-filter-pill {% if status_filter == 'processing' %}active{% endif %}">
+            Processing
+          </a>
+          <a href="?tab=orders&status=cancelled"
+             class="dash-filter-pill {% if status_filter == 'cancelled' %}active{% endif %}">
+            Cancelled
+          </a>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-body">
+            {% for order in all_orders %}
+            <div class="dash-order-row-full">
+              <div class="dash-order-img bg-pink" style="overflow:hidden;">
+                {% if order.product.p_img %}
+                  <img src="{{ order.product.p_img.url }}"
+                       style="width:100%;height:100%;object-fit:cover;"
+                       alt="{{ order.product.title }}"/>
+                {% else %}🎂{% endif %}
+              </div>
+              <div class="dash-order-info">
+                <div class="dash-order-name">{{ order.product.title }}</div>
+                <div class="dash-order-meta">
+                  {{ order.product.category.cat_name }} ·
+                  Qty: {{ order.quantity }} ·
+                  {{ order.date_ordered|date:"d M Y" }}
+                </div>
+                {% if order.payment_id %}
+                <div class="dash-order-meta">ID: {{ order.payment_id }}</div>
+                {% endif %}
+              </div>
+              <div class="dash-order-right">
+                <div class="dash-order-price">
+                  ₹ {{ order.product.price }}
+                </div>
+                <span class="dash-status
+                  {% if order.payment_status == 'delivered' %}delivered
+                  {% elif order.payment_status == 'cancelled' %}cancelled
+                  {% else %}processing{% endif %}">
+                  {{ order.payment_status|capfirst }}
+                </span>
+                {% if order.payment_status == 'delivered' or order.payment_status == 'cancelled' %}
+                <a href="{% url 'reorder' order.pk %}" class="dash-reorder-btn">Reorder</a>
+                {% else %}
+                <!-- Processing: show Cancel + dim Reorder -->
+                <button
+                  type="button"
+                  class="dash-cancel-btn"
+                  data-order-id="{{ order.pk }}"
+                  data-product-title="{{ order.product.title }}"
+                  data-order-no="{{ order.order_no }}"
+                  onclick="openCancelModal(
+                    this.dataset.orderId,
+                    this.dataset.productTitle,
+                    this.dataset.orderNo
+                  )"
+                >
+                  Cancel Order
+                </button>
+                <span class="dash-reorder-btn" style="opacity:.4;cursor:default;">Processing…</span>
+                {% endif %}
+
+              </div>
+            </div>
+            {% empty %}
+            <p style="color:var(--muted);text-align:center;padding:24px 0;">
+              No orders found. <a href="{% url 'shop' %}" style="color:var(--pink-deep);">Start shopping</a> 🛍
+            </p>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- ─── CART ─── -->
+        {% if active_tab == 'cart' %}
+        <div class="dash-section-header">
+          <h2 class="dash-page-title">My Cart</h2>
+          <p class="dash-page-sub">Items you've added — ready to order.</p>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-body">
+            {% for item in cart_items %}
+            <div class="dash-order-row-full">
+              <div class="dash-order-img bg-pink" style="overflow:hidden;">
+                {% if item.product.p_img %}
+                  <img src="{{ item.product.p_img.url }}"
+                       style="width:100%;height:100%;object-fit:cover;"
+                       alt="{{ item.product.title }}"/>
+                {% else %}🎂{% endif %}
+              </div>
+              <div class="dash-order-info">
+                <div class="dash-order-name">{{ item.product.title }}</div>
+                <div class="dash-order-meta">
+                  {{ item.product.category.cat_name }} · Qty: {{ item.quantity }}
+                </div>
+                <div class="dash-order-meta">Added: {{ item.date_added|date:"d M Y" }}</div>
+              </div>
+              <div class="dash-order-right">
+                <div class="dash-order-price">₹ {{ item.total_price|floatformat:2 }}</div>
+                <span style="font-size:.76rem;color:var(--muted);">
+                  ₹{{ item.product.price }} × {{ item.quantity }}
+                </span>
+                <a href="{% url 'remove-from-cart' item.pk %}"
+                   class="dash-reorder-btn"
+                   style="background:#fde8e8;color:#c03030;"
+                   onclick="return confirm('Remove {{ item.product.title }} from cart?')">
+                  Remove
+                </a>
+              </div>
+            </div>
+            {% empty %}
+            <p style="color:var(--muted);text-align:center;padding:24px 0;">
+              Your cart is empty. <a href="{% url 'shop' %}" style="color:var(--pink-deep);">Browse cakes</a> 🎂
+            </p>
+            {% endfor %}
+
+            {% if cart_items %}
+            <div style="display:flex;justify-content:space-between;align-items:center;
+                        padding:16px 0 4px;border-top:2px solid var(--pink-light);margin-top:8px;">
+              <div>
+                <span style="font-family:'Playfair Display',serif;font-size:1rem;
+                             color:var(--brown);font-weight:700;">
+                  Delivery:
+                </span>
+              </div>
+              <div style="font-family:'Playfair Display',serif;font-size:1rem;
+                          color:var(--muted);font-weight:700;">
+                {% if delivery_charge == 0 %}Free{% else %}₹ {{ delivery_charge }}{% endif %}
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;
+                        padding:8px 0 4px;margin-top:4px;">
+              <div>
+                <span style="font-family:'Playfair Display',serif;font-size:1.1rem;
+                             color:var(--brown);font-weight:700;">
+                  Total:
+                </span>
+              </div>
+              <div style="font-family:'Playfair Display',serif;font-size:1.3rem;
+                          color:var(--green-deep);font-weight:700;">
+                ₹ {% with total=0 %}
+                  {% for item in cart_items %}
+                    {% with item_total=item.total_price %}{% endwith %}
+                  {% endfor %}
+                {% endwith %}
+                <!-- compute total in view and pass as context -->
+                <span id="cart-total-display">{{ cart_total|floatformat:2 }}</span>
+              </div>
+            </div>
+            <div class="mt-4 mb-3">
+              <label style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--brown);font-weight:700;margin-bottom:10px;display:block;">
+                Delivery Address:
+              </label>
+              <textarea id="checkout-address" class="form-control" rows="3" style="border-radius:12px;border:2px solid var(--pink-light);padding:10px 15px;" placeholder="Enter your full delivery address..." required>{% if addresses %}{{ addresses.0.full_address }}{% endif %}</textarea>
+            </div>
+
+            {% if is_first_payment %}
+            <!-- ── Promo Code Section ── -->
+            <div id="promo-section" style="margin-bottom:18px;">
+              <label style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--brown);font-weight:700;margin-bottom:8px;display:block;">
+                <i class="bi bi-tag me-1" style="color:var(--pink-deep);"></i>Have a promo code?
+              </label>
+              <div style="display:flex;gap:10px;align-items:stretch;">
+                <input type="text" id="promo-code-input"
+                  style="flex:1;border:2px solid var(--pink-light);border-radius:12px;padding:10px 15px;
+                         font-size:.92rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+                         transition:border-color .2s;outline:none;"
+                  placeholder="Enter code"
+                  maxlength="20" />
+                <button type="button" id="apply-promo-btn"
+                  style="background:var(--pink-deep);color:#fff;border:none;border-radius:12px;
+                         padding:10px 22px;font-size:.88rem;font-weight:700;cursor:pointer;
+                         transition:background .2s,transform .15s;white-space:nowrap;"
+                  onmouseover="this.style.background='#d6779a'"
+                  onmouseout="this.style.background='var(--pink-deep)'">
+                  Apply
+                </button>
+              </div>
+              <!-- Feedback messages -->
+              <div id="promo-feedback" style="margin-top:8px;font-size:.84rem;font-weight:600;display:none;"></div>
+              <!-- Applied badge (shown after success) -->
+              <div id="promo-applied" style="display:none;margin-top:10px;padding:10px 16px;
+                   background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:12px;
+                   display:none;align-items:center;justify-content:space-between;">
+                <span style="color:#2e7d32;font-weight:700;font-size:.88rem;">
+                  <i class="bi bi-check-circle-fill me-1"></i>
+                  <span id="promo-applied-code"></span> — 15% off applied!
+                </span>
+                <button type="button" id="remove-promo-btn"
+                  style="background:none;border:none;color:#c03030;font-size:.82rem;font-weight:700;
+                         cursor:pointer;text-decoration:underline;">
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <!-- Discount row (hidden by default) -->
+            <div id="discount-row" style="display:none;justify-content:space-between;align-items:center;
+                        padding:4px 0;">
+              <div>
+                <span style="font-family:'Playfair Display',serif;font-size:1rem;
+                             color:#2e7d32;font-weight:700;">
+                  Discount (15%):
+                </span>
+              </div>
+              <div style="font-family:'Playfair Display',serif;font-size:1rem;
+                          color:#2e7d32;font-weight:700;">
+                − ₹ <span id="discount-amount">0.00</span>
+              </div>
+            </div>
+            {% endif %}
+
+            <div class="mt-3">
+              <button id="rzp-button1" class="reg-submit" style="width:auto;padding:11px 30px;">
+                <i class="bi bi-credit-card me-2"></i>Pay with Razorpay
+              </button>
+            </div>
+            
+            <script src="https://checkout.razorpay.com/v1/checkout.js?v=2"></script>
+            <script>
+              document.addEventListener('DOMContentLoaded', function() {
+                  var rzpButton = document.getElementById('rzp-button1');
+                  var appliedPromo = '';   // tracks currently applied code
+                  var originalTotal = parseFloat("{{ cart_total|floatformat:2 }}");
+
+                  // ── Promo Code Logic ──
+                  var promoInput    = document.getElementById('promo-code-input');
+                  var applyBtn      = document.getElementById('apply-promo-btn');
+                  var promoFeedback = document.getElementById('promo-feedback');
+                  var promoApplied  = document.getElementById('promo-applied');
+                  var promoAppliedCode = document.getElementById('promo-applied-code');
+                  var removeBtn     = document.getElementById('remove-promo-btn');
+                  var discountRow   = document.getElementById('discount-row');
+                  var discountAmt   = document.getElementById('discount-amount');
+
+                  function showPromoFeedback(msg, isError) {
+                    if (!promoFeedback) return;
+                    promoFeedback.textContent = msg;
+                    promoFeedback.style.display = 'block';
+                    promoFeedback.style.color = isError ? '#c03030' : '#2e7d32';
+                    promoFeedback.style.background = isError ? '#fde8e8' : '#e8f5e9';
+                    promoFeedback.style.padding = '8px 14px';
+                    promoFeedback.style.borderRadius = '10px';
+                    if (isError) {
+                      // Shake animation
+                      promoFeedback.style.animation = 'none';
+                      promoFeedback.offsetHeight; // trigger reflow
+                      promoFeedback.style.animation = 'shakePromo .4s ease';
+                    }
+                  }
+
+                  if (applyBtn) {
+                    applyBtn.addEventListener('click', function() {
+                      var code = promoInput.value.trim().toUpperCase();
+                      if (!code) {
+                        showPromoFeedback('Please enter a promo code.', true);
+                        promoInput.focus();
+                        return;
+                      }
+                      if (code === 'DREAMY15') {
+                        // Apply discount
+                        appliedPromo = code;
+                        var discount = Math.round(originalTotal * 0.15 * 100) / 100;
+                        discountAmt.textContent = discount.toFixed(2);
+                        discountRow.style.display = 'flex';
+                        promoAppliedCode.textContent = code;
+                        promoApplied.style.display = 'flex';
+                        promoInput.disabled = true;
+                        applyBtn.style.display = 'none';
+                        promoFeedback.style.display = 'none';
+                        promoInput.style.borderColor = '#2e7d32';
+
+                        // Update total display
+                        var newTotal = (originalTotal - discount).toFixed(2);
+                        var totalEl = document.querySelector('#cart-total-display');
+                        if (totalEl) totalEl.textContent = newTotal;
+                      } else {
+                        showPromoFeedback('Code not applicable', true);
+                        appliedPromo = '';
+                        promoInput.style.borderColor = '#c03030';
+                      }
+                    });
+
+                    // Allow Enter key to apply
+                    promoInput.addEventListener('keydown', function(e) {
+                      if (e.key === 'Enter') { e.preventDefault(); applyBtn.click(); }
+                    });
+
+                    // Reset border on typing
+                    promoInput.addEventListener('input', function() {
+                      promoInput.style.borderColor = 'var(--pink-light)';
+                      if (promoFeedback) promoFeedback.style.display = 'none';
+                    });
+                  }
+
+                  if (removeBtn) {
+                    removeBtn.addEventListener('click', function() {
+                      appliedPromo = '';
+                      promoInput.value = '';
+                      promoInput.disabled = false;
+                      promoInput.style.borderColor = 'var(--pink-light)';
+                      applyBtn.style.display = '';
+                      promoApplied.style.display = 'none';
+                      discountRow.style.display = 'none';
+                      if (promoFeedback) promoFeedback.style.display = 'none';
+
+                      var totalEl = document.querySelector('#cart-total-display');
+                      if (totalEl) totalEl.textContent = originalTotal.toFixed(2);
+                    });
+                  }
+
+                  if (rzpButton) {
+                      rzpButton.addEventListener('click', function(e) {
+                          e.preventDefault();
+                          var addressInput = document.getElementById('checkout-address');
+                          if (!addressInput || !addressInput.value.trim()) {
+                              alert('Please enter a delivery address.');
+                              addressInput.focus();
+                              return;
+                          }
+                          var address = addressInput.value.trim();
+                          
+                          // 1. Initiate Payment to get Order ID
+                          var btnOriginalText = rzpButton.innerHTML;
+                          rzpButton.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Processing...';
+                          rzpButton.disabled = true;
+
+                          const csrfInput = document.querySelector('[name="csrfmiddlewaretoken"]');
+                          const CSRF_TOKEN = csrfInput ? csrfInput.value : '{{ csrf_token }}';
+
+                          var payload = { address: address };
+                          if (appliedPromo) {
+                            payload.promo_code = appliedPromo;
+                          }
+
+                          fetch('{% url "initiate_payment" %}', {
+                              method: 'POST',
+                              headers: {
+                                  'Content-Type': 'application/json',
+                                  'X-CSRFToken': CSRF_TOKEN
+                              },
+                              body: JSON.stringify(payload)
+                          })
+                          .then(response => response.json().then(d => ({ok: response.ok, data: d})))
+                          .then(({ok, data}) => {
+                              rzpButton.innerHTML = btnOriginalText;
+                              rzpButton.disabled = false;
+
+                              if (!ok || data.error) {
+                                  // If it's a promo code error, show in promo feedback
+                                  if (data.error && (data.error.includes('Code not applicable') || data.error.includes('Promo code'))) {
+                                    showPromoFeedback(data.error, true);
+                                  } else {
+                                    alert("Error: " + data.error);
+                                  }
+                                  return;
+                              }
+                              
+                              // 2. Open Razorpay Checkout
+                              var options = {
+                                  "key": data.key,
+                                  "amount": data.amount,
+                                  "currency": "INR",
+                                  "name": data.name || "Dreamy Bites",
+                                  "description": data.description || "Cake Order",
+                                  "order_id": data.id,
+                                  "handler": function (response) {
+                                      // 3. Verify Payment
+                                      rzpButton.innerHTML = '<i class="bi bi-check-circle me-2"></i>Verifying...';
+                                      rzpButton.disabled = true;
+                                      
+                                      fetch('{% url "verify_payment" %}', {
+                                          method: 'POST',
+                                          headers: {
+                                              'Content-Type': 'application/json',
+                                              'X-CSRFToken': CSRF_TOKEN
+                                          },
+                                          body: JSON.stringify({
+                                              razorpay_payment_id: response.razorpay_payment_id,
+                                              razorpay_order_id: response.razorpay_order_id,
+                                              razorpay_signature: response.razorpay_signature,
+                                              address: address
+                                          })
+                                      })
+                                      .then(res => res.json())
+                                      .then(verifyData => {
+                                          if (verifyData.success) {
+                                              window.location.href = "{% url 'payment_success' %}";
+                                          } else {
+                                              showPaymentError("Payment Verification Failed: " + verifyData.error);
+                                              rzpButton.innerHTML = btnOriginalText;
+                                              rzpButton.disabled = false;
+                                          }
+                                      })
+                                      .catch(err => {
+                                          showPaymentError("An error occurred during verification.");
+                                          rzpButton.innerHTML = btnOriginalText;
+                                          rzpButton.disabled = false;
+                                      });
+                                  },
+                                  "prefill": {
+                                      "name": "{{ user.get_full_name|default:user.username }}",
+                                      "email": "{{ user.email }}",
+                                      "contact": "{{ user.mobile|default:'' }}"
+                                  },
+                                  "theme": {
+                                      "color": "#e891b0"
+                                  },
+                                  "modal": {
+                                      "ondismiss": function() {
+                                          rzpButton.innerHTML = btnOriginalText;
+                                          rzpButton.disabled = false;
+                                      }
+                                  }
+                              };
+                              var rzp1 = new Razorpay(options);
+                              rzp1.on('payment.failed', function (response){
+                                  showPaymentError(response.error.description);
+                              });
+                              rzp1.open();
+                          })
+                          .catch(err => {
+                              console.error(err);
+                              alert("Failed to initiate payment. Please try again.");
+                              rzpButton.innerHTML = btnOriginalText;
+                              rzpButton.disabled = false;
+                          });
+                      });
+                  }
+              });
+
+              function showPaymentError(message) {
+                  const existing = document.getElementById('rzp-error-box');
+                  if (existing) existing.remove();
+
+                  const box = document.createElement('div');
+                  box.id    = 'rzp-error-box';
+                  box.style.cssText = `
+                    position:fixed;top:20px;left:50%;transform:translateX(-50%);
+                    background:#fde8e8;color:#c03030;border:2px solid #f5c6c6;
+                    border-radius:16px;padding:16px 26px;font-size:.9rem;font-weight:600;
+                    z-index:99999;box-shadow:0 8px 30px rgba(0,0,0,.12);
+                    max-width:460px;text-align:center;
+                  `;
+                  box.innerHTML = `
+                    <i class="bi bi-exclamation-circle me-2"></i>${message}
+                    <br>
+                    <small style="font-weight:400;color:#9b3030;margin-top:8px;display:block;">
+                      <strong>Use these Domestic Test Cards:</strong><br>
+                      Mastercard: <strong>5500 6700 0000 1002</strong><br>
+                      RuPay: <strong>6527 6589 0000 1005</strong><br>
+                      &nbsp;·&nbsp; Expiry: Any future date &nbsp;·&nbsp; CVV: 123
+                    </small>
+                    <button onclick="this.parentElement.remove()"
+                      style="position:absolute;top:8px;right:12px;background:none;border:none;
+                             color:#c03030;font-size:1rem;cursor:pointer;">✕</button>
+                  `;
+                  document.body.appendChild(box);
+                  setTimeout(() => { if (box.parentElement) box.remove(); }, 10000);
+              }
+            </script>
+
+            <!-- Promo shake animation -->
+            <style>
+              @keyframes shakePromo {
+                0%, 100% { transform: translateX(0); }
+                20%      { transform: translateX(-6px); }
+                40%      { transform: translateX(6px); }
+                60%      { transform: translateX(-4px); }
+                80%      { transform: translateX(4px); }
+              }
+              #promo-code-input:focus {
+                border-color: var(--pink-deep) !important;
+                box-shadow: 0 0 0 3px rgba(232,145,176,.15);
+              }
+            </style>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- ─── EDIT PROFILE ─── -->
+        {% if active_tab == 'profile' %}
+        <div class="dash-section-header">
+          <h2 class="dash-page-title">Edit Profile</h2>
+          <p class="dash-page-sub">Keep your personal details up to date.</p>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-body">
+            <form method="post" action="{% url 'update-profile' %}">
+              {% csrf_token %}
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="reg-label">
+                    <i class="bi bi-person me-1"></i>First Name
+                  </label>
+                  {{ profile_form.first_name }}
+                </div>
+                <div class="col-md-6">
+                  <label class="reg-label">
+                    <i class="bi bi-person me-1"></i>Last Name
+                  </label>
+                  {{ profile_form.last_name }}
+                </div>
+                <div class="col-md-6">
+                  <label class="reg-label">
+                    <i class="bi bi-envelope me-1"></i>Email
+                  </label>
+                  {{ profile_form.email }}
+                </div>
+                <div class="col-md-6">
+                  <label class="reg-label">
+                    <i class="bi bi-phone me-1"></i>Mobile
+                  </label>
+                  {{ profile_form.mobile }}
+                </div>
+                <div class="col-12">
+                  <label class="reg-label">
+                    <i class="bi bi-person-badge me-1"></i>Username
+                  </label>
+                  {{ profile_form.username }}
+                </div>
+
+                {% for field in profile_form %}
+                  {% if field.errors %}
+                  <div class="col-12">
+                    <p style="color:#c03030;font-size:.82rem;">
+                      {{ field.label }}: {{ field.errors.as_text }}
+                    </p>
+                  </div>
+                  {% endif %}
+                {% endfor %}
+
+                <div class="col-12 mt-2">
+                  <button type="submit" class="reg-submit"
+                          style="width:auto;padding:11px 30px;">
+                    <i class="bi bi-check-circle me-2"></i>Save Changes
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- ─── CHANGE PASSWORD ─── -->
+        {% if active_tab == 'password' %}
+        <div class="dash-section-header">
+          <h2 class="dash-page-title">Change Password</h2>
+          <p class="dash-page-sub">Keep your account secure with a strong password.</p>
+        </div>
+
+        <div class="dash-card" style="max-width:520px;">
+          <div class="dash-card-body">
+            <form method="post" action="{% url 'change-password' %}">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label class="reg-label">
+                  <i class="bi bi-lock me-1"></i>Current Password
+                </label>
+                <div class="reg-pw-wrap">
+                  {{ password_form.old_password }}
+                  <button type="button" class="reg-pw-toggle"
+                          onclick="togglePw('id_cur_pw', this)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                {% if password_form.old_password.errors %}
+                <small style="color:#c03030;">
+                  {{ password_form.old_password.errors.as_text }}
+                </small>
+                {% endif %}
+              </div>
+
+              <div class="mb-3">
+                <label class="reg-label">
+                  <i class="bi bi-lock me-1"></i>New Password
+                </label>
+                <div class="reg-pw-wrap">
+                  {{ password_form.new_password1 }}
+                  <button type="button" class="reg-pw-toggle"
+                          onclick="togglePw('id_new_pw1', this)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                {% if password_form.new_password1.errors %}
+                <small style="color:#c03030;">
+                  {{ password_form.new_password1.errors.as_text }}
+                </small>
+                {% endif %}
+              </div>
+
+              <div class="mb-3">
+                <label class="reg-label">
+                  <i class="bi bi-lock-fill me-1"></i>Confirm New Password
+                </label>
+                <div class="reg-pw-wrap">
+                  {{ password_form.new_password2 }}
+                  <button type="button" class="reg-pw-toggle"
+                          onclick="togglePw('id_new_pw2', this)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                {% if password_form.new_password2.errors %}
+                <small style="color:#c03030;">
+                  {{ password_form.new_password2.errors.as_text }}
+                </small>
+                {% endif %}
+              </div>
+
+              <button type="submit" class="reg-submit"
+                      style="width:auto;padding:11px 30px;">
+                <i class="bi bi-shield-check me-2"></i>Update Password
+              </button>
+
+            </form>
+          </div>
+        </div>
+        {% endif %}
+
+      </div><!-- /col-lg-9 -->
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CANCEL ORDER — Confirmation Modal
+══════════════════════════════════════ -->
+<div class="cancel-modal-overlay" id="cancelModalOverlay">
+  <div class="cancel-modal-box">
+    <div class="cancel-modal-icon">🚫</div>
+    <div class="cancel-modal-title">Cancel this order?</div>
+    <p class="cancel-modal-sub" id="cancelModalSub">
+      Are you sure you want to cancel your order?<br>
+      This action <strong>cannot be undone</strong>.
+    </p>
+    <div class="cancel-modal-actions">
+      <button class="cancel-modal-no" onclick="closeCancelModal()">
+        No, Keep it
+      </button>
+      <button class="cancel-modal-yes" onclick="confirmCancel()">
+        Yes, Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden POST form — action is set dynamically by JS -->
+<form id="cancelOrderForm" method="post" action="">
+  {% csrf_token %}
+</form>
+
+<script>
+  let _cancelUrl = '';
+
+  function openCancelModal(orderId, productTitle, orderNo) {
+    _cancelUrl = '/orders/' + orderId + '/cancel/';
+    document.getElementById('cancelModalSub').innerHTML =
+      'Are you sure you want to cancel your order for <strong>' + productTitle + '</strong> (Order&nbsp;#' + orderNo + ')?<br>'
+      + 'This action <strong>cannot be undone</strong>.';
+    document.getElementById('cancelModalOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCancelModal() {
+    document.getElementById('cancelModalOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function confirmCancel() {
+    const form = document.getElementById('cancelOrderForm');
+    form.action = _cancelUrl;
+    form.submit();
+  }
+
+  // Close modal when clicking outside the box
+  document.getElementById('cancelModalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeCancelModal();
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeCancelModal();
+  });
+</script>
+{% endblock %}

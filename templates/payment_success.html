@@ -1,0 +1,637 @@
+{% extends 'base.html' %}
+{% block title %}Payment Successful – Dreamy Bites{% endblock %}
+{% block content %}
+{% load static %}
+
+<style>
+  /* ── Page variables (match site CSS) ── */
+  :root {
+    --pink:       #f2b5c8;
+    --pink-light: #fce8ef;
+    --pink-deep:  #e891b0;
+    --green:      #b8d8be;
+    --green-light:#e6f4e8;
+    --green-deep: #7db88a;
+    --cream:      #fdf8f2;
+    --brown:      #6b4c3b;
+    --text:       #3d2b22;
+    --muted:      #9b8278;
+  }
+
+  /* ── Page wrapper ── */
+  .ps-page {
+    background: linear-gradient(135deg, #fce8ef 0%, #fdf8f2 50%, #e6f4e8 100%);
+    min-height: 100vh;
+    padding: 60px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative blobs */
+  .ps-page::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: var(--pink);
+    border-radius: 50%;
+    opacity: .18;
+    pointer-events: none;
+  }
+  .ps-page::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 260px; height: 260px;
+    background: var(--green);
+    border-radius: 50%;
+    opacity: .18;
+    pointer-events: none;
+  }
+
+  /* ── Success card ── */
+  .ps-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 48px 44px 44px;
+    box-shadow: 0 16px 60px rgba(232,145,176,.15);
+    border-top: 5px solid var(--green-deep);
+    position: relative;
+    max-width: 580px;
+    margin: 0 auto;
+    animation: slideUp .55s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(32px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── Check animation ── */
+  .ps-check-wrap {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: popIn .5s .3s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform:scale(.4); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .ps-check-wrap i {
+    font-size: 2.6rem;
+    color: var(--green-deep);
+    animation: checkDraw .4s .6s ease both;
+  }
+  @keyframes checkDraw {
+    from { opacity:0; transform:scale(.5) rotate(-20deg); }
+    to   { opacity:1; transform:scale(1) rotate(0deg); }
+  }
+
+  /* ── Titles ── */
+  .ps-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--brown);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .ps-sub {
+    font-size: .95rem;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.7;
+  }
+
+  /* ── Order summary strip ── */
+  .ps-summary {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 26px;
+    border: 1px solid var(--pink-light);
+  }
+  .ps-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .88rem;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--pink-light);
+  }
+  .ps-summary-row:last-child { border-bottom: none; }
+  .ps-summary-label { color: var(--muted); }
+  .ps-summary-val   { font-weight: 600; color: var(--brown); }
+  .ps-summary-val.big {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--green-deep);
+  }
+
+  /* ── Action buttons ── */
+  .ps-btn-primary {
+    display: block;
+    width: 100%;
+    background: var(--pink-deep);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+    margin-bottom: 12px;
+  }
+  .ps-btn-primary:hover {
+    background: var(--pink);
+    transform: translateY(-2px);
+    color: #fff;
+  }
+  .ps-btn-ghost {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: var(--green-deep);
+    border: 2px solid var(--green);
+    border-radius: 30px;
+    padding: 12px;
+    font-size: .95rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .ps-btn-ghost:hover {
+    background: var(--green-deep);
+    color: #fff;
+    border-color: var(--green-deep);
+  }
+
+  /* ── Confetti dots ── */
+  .confetti-wrap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity:1; }
+    100% { transform: translateY(600px) rotate(360deg); opacity:0; }
+  }
+
+  /* ── Razorpay test card section ── */
+  .rz-section {
+    max-width: 700px;
+    margin: 36px auto 0;
+    animation: slideUp .55s .2s cubic-bezier(.22,1,.36,1) both;
+  }
+  .rz-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+  .rz-sub {
+    font-size: .84rem;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .rz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) {
+    .rz-grid { grid-template-columns: 1fr; }
+    .ps-card { padding: 32px 22px 28px; }
+  }
+
+  /* Card tile */
+  .rz-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    border: 1.5px solid var(--pink-light);
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .rz-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(232,145,176,.18);
+  }
+  .rz-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 18px 0 0 18px;
+  }
+  .rz-card.success::before  { background: var(--green-deep); }
+  .rz-card.failure::before  { background: #e05c5c; }
+  .rz-card.pending::before  { background: #f4bc50; }
+  .rz-card.intl::before     { background: #7c6fcd; }
+
+  .rz-card-type {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .rz-card-type.success { color: var(--green-deep); }
+  .rz-card-type.failure { color: #e05c5c; }
+  .rz-card-type.pending { color: #c8960c; }
+  .rz-card-type.intl    { color: #7c6fcd; }
+
+  .rz-card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--brown);
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+    word-break: break-all;
+  }
+  .rz-card-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .rz-meta-item { font-size: .78rem; color: var(--muted); }
+  .rz-meta-item strong { color: var(--brown); display: block; font-size: .82rem; }
+
+  .rz-copy-btn {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--pink-light);
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--pink-deep);
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .rz-copy-btn:hover { background: var(--pink); color: #fff; }
+  .rz-copy-btn.copied {
+    background: var(--green-light);
+    color: var(--green-deep);
+  }
+
+  /* OTP note */
+  .rz-otp-note {
+    background: var(--green-light);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1px solid var(--green);
+  }
+  .rz-otp-note i { font-size: 1.1rem; color: var(--green-deep); flex-shrink: 0; margin-top: 2px; }
+  .rz-otp-note p { margin: 0; font-size: .84rem; color: #2e6b3e; line-height: 1.6; }
+
+  /* UPI note */
+  .rz-upi-note {
+    background: var(--pink-light);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    border: 1px solid var(--pink);
+  }
+  .rz-upi-note p { margin: 0; font-size: .84rem; color: var(--brown); line-height: 1.6; }
+  .rz-upi-id {
+    font-weight: 700;
+    color: var(--pink-deep);
+    font-size: .9rem;
+  }
+
+  /* Badge */
+  .rz-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin-bottom: 16px;
+  }
+  .rz-badge.test {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #f4bc50;
+  }
+</style>
+
+<!-- ══════════════════════════════════════
+     SUCCESS CARD
+══════════════════════════════════════ -->
+<div class="ps-page">
+  <div class="container" style="position:relative;z-index:1;">
+
+    <div class="ps-card">
+
+      <!-- Confetti dots -->
+      <div class="confetti-wrap" id="confettiWrap"></div>
+
+      <!-- Check icon -->
+      <div class="ps-check-wrap">
+        <i class="bi bi-check-lg"></i>
+      </div>
+
+      <h1 class="ps-title">Payment Successful! 🎂</h1>
+      <p class="ps-sub">
+        Your cake order has been placed and is being prepared with love.<br>
+        You'll receive a confirmation soon.
+      </p>
+
+      <!-- Order summary -->
+      <div class="ps-summary">
+        <div class="ps-summary-row">
+          <span class="ps-summary-label">Order Status</span>
+          <span class="ps-summary-val">
+            <span style="background:var(--green-light);color:var(--green-deep);
+                         padding:2px 12px;border-radius:20px;font-size:.78rem;
+                         font-weight:700;">✓ Confirmed</span>
+          </span>
+        </div>
+        <div class="ps-summary-row">
+          <span class="ps-summary-label">Payment Method</span>
+          <span class="ps-summary-val">Razorpay</span>
+        </div>
+        <div class="ps-summary-row">
+          <span class="ps-summary-label">Delivery</span>
+          <span class="ps-summary-val">Same Day / Next Day</span>
+        </div>
+        <div class="ps-summary-row">
+          <span class="ps-summary-label">Amount Paid</span>
+          <span class="ps-summary-val big">Paid Successfully</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <a href="/dashboard/?tab=orders" class="ps-btn-primary">
+        <i class="bi bi-bag-heart me-2"></i>View My Orders
+      </a>
+      <a href="{% url 'shop' %}" class="ps-btn-ghost">
+        <i class="bi bi-shop me-2"></i>Continue Shopping
+      </a>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         RAZORPAY TEST CARDS SECTION
+    ══════════════════════════════════════ -->
+    <div class="rz-section">
+      <span class="rz-badge test">
+        <i class="bi bi-shield-lock me-1"></i>Razorpay Test Mode
+      </span>
+      <h2 class="rz-title">Test Cards for Development</h2>
+      <p class="rz-sub">
+        Use these cards in Razorpay's test environment. They work only when your
+        Razorpay account is in <strong>Test Mode</strong>.
+        Never use real card details during testing.
+      </p>
+
+      <div class="rz-grid">
+
+        <!-- ── Successful Payment ── -->
+        <div class="rz-card success">
+          <button class="rz-copy-btn" onclick="copyCard('4111111111111111',this)">Copy</button>
+          <div class="rz-card-type success">✓ Successful Payment</div>
+          <div class="rz-card-number">4111 1111 1111 1111</div>
+          <div class="rz-card-meta">
+            <div class="rz-meta-item">
+              <strong>Expiry</strong>Any future date
+            </div>
+            <div class="rz-meta-item">
+              <strong>CVV</strong>Any 3 digits
+            </div>
+            <div class="rz-meta-item">
+              <strong>Name</strong>Any name
+            </div>
+            <div class="rz-meta-item">
+              <strong>OTP</strong>1234
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Another Success Card ── -->
+        <div class="rz-card success">
+          <button class="rz-copy-btn" onclick="copyCard('5267318690286176',this)">Copy</button>
+          <div class="rz-card-type success">✓ Successful Payment (MC)</div>
+          <div class="rz-card-number">5267 3186 9028 6176</div>
+          <div class="rz-card-meta">
+            <div class="rz-meta-item">
+              <strong>Expiry</strong>Any future date
+            </div>
+            <div class="rz-meta-item">
+              <strong>CVV</strong>Any 3 digits
+            </div>
+            <div class="rz-meta-item">
+              <strong>Name</strong>Any name
+            </div>
+            <div class="rz-meta-item">
+              <strong>OTP</strong>1234
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Failed Payment ── -->
+        <div class="rz-card failure">
+          <button class="rz-copy-btn" onclick="copyCard('4000000000000002',this)">Copy</button>
+          <div class="rz-card-type failure">✗ Failed Payment</div>
+          <div class="rz-card-number">4000 0000 0000 0002</div>
+          <div class="rz-card-meta">
+            <div class="rz-meta-item">
+              <strong>Expiry</strong>Any future date
+            </div>
+            <div class="rz-meta-item">
+              <strong>CVV</strong>Any 3 digits
+            </div>
+            <div class="rz-meta-item">
+              <strong>Result</strong>Card declined
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Pending / Processing ── -->
+        <div class="rz-card pending">
+          <button class="rz-copy-btn" onclick="copyCard('4929000000006',this)">Copy</button>
+          <div class="rz-card-type pending">⏳ Pending Payment</div>
+          <div class="rz-card-number">4929 0000 0000 06</div>
+          <div class="rz-card-meta">
+            <div class="rz-meta-item">
+              <strong>Expiry</strong>Any future date
+            </div>
+            <div class="rz-meta-item">
+              <strong>CVV</strong>Any 3 digits
+            </div>
+            <div class="rz-meta-item">
+              <strong>Result</strong>Payment pending
+            </div>
+          </div>
+        </div>
+
+        <!-- ── International Card ── -->
+        <div class="rz-card intl">
+          <button class="rz-copy-btn" onclick="copyCard('4012888888881881',this)">Copy</button>
+          <div class="rz-card-type intl">🌐 International Card</div>
+          <div class="rz-card-number">4012 8888 8888 1881</div>
+          <div class="rz-card-meta">
+            <div class="rz-meta-item">
+              <strong>Expiry</strong>Any future date
+            </div>
+            <div class="rz-meta-item">
+              <strong>CVV</strong>Any 3 digits
+            </div>
+            <div class="rz-meta-item">
+              <strong>Result</strong>Success (intl)
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 3D Secure ── -->
+        <div class="rz-card success">
+          <button class="rz-copy-btn" onclick="copyCard('4000002760003184',this)">Copy</button>
+          <div class="rz-card-type success">🔐 3D Secure Card</div>
+          <div class="rz-card-number">4000 0027 6000 3184</div>
+          <div class="rz-card-meta">
+            <div class="rz-meta-item">
+              <strong>Expiry</strong>Any future date
+            </div>
+            <div class="rz-meta-item">
+              <strong>CVV</strong>Any 3 digits
+            </div>
+            <div class="rz-meta-item">
+              <strong>OTP</strong>1234
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- OTP note -->
+      <div class="rz-otp-note">
+        <i class="bi bi-info-circle-fill"></i>
+        <p>
+          <strong>OTP / 2FA:</strong> When Razorpay's test checkout asks for an OTP
+          or bank authentication, always enter <strong>1234</strong>.
+          This simulates a successful bank verification in test mode.
+        </p>
+      </div>
+
+      <!-- UPI note -->
+      <div class="rz-upi-note mt-3">
+        <p>
+          <strong>🔗 Test UPI ID:</strong>
+          Use <span class="rz-upi-id">success@razorpay</span> for a successful UPI payment,
+          <span class="rz-upi-id">failure@razorpay</span> for a failed one, and
+          <span class="rz-upi-id">pending@razorpay</span> for a pending transaction.
+        </p>
+      </div>
+
+      <!-- Netbanking note -->
+      <div class="rz-otp-note mt-3" style="background:var(--pink-light);border-color:var(--pink);">
+        <i class="bi bi-bank" style="color:var(--pink-deep);"></i>
+        <p style="color:var(--brown);">
+          <strong>Netbanking / Wallets:</strong>
+          Select any bank in the test checkout — it will redirect to a
+          mock page. Click <strong>"Success"</strong> on that page to simulate
+          a completed payment. Click <strong>"Failure"</strong> to test the error flow.
+        </p>
+      </div>
+
+      <!-- Back to shop -->
+      <div class="text-center mt-4">
+        <a href="{% url 'home' %}"
+           style="font-size:.85rem;color:var(--muted);text-decoration:none;">
+          <i class="bi bi-arrow-left me-1"></i>Back to Home
+        </a>
+      </div>
+
+    </div>
+    <!-- /rz-section -->
+
+  </div>
+</div>
+
+<script>
+  /* ── Confetti generator ── */
+  (function () {
+    const wrap   = document.getElementById('confettiWrap');
+    if (!wrap) return;
+    const colors = ['#f2b5c8','#b8d8be','#e891b0','#7db88a','#fdf8f2','#f4bc50'];
+    for (let i = 0; i < 28; i++) {
+      const dot  = document.createElement('div');
+      dot.className = 'dot';
+      dot.style.cssText = `
+        left:     ${Math.random() * 100}%;
+        top:      ${Math.random() * -40}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        width:    ${4 + Math.random() * 7}px;
+        height:   ${4 + Math.random() * 7}px;
+        animation-duration: ${2 + Math.random() * 3}s;
+        animation-delay:    ${Math.random() * 2}s;
+      `;
+      wrap.appendChild(dot);
+    }
+    /* Stop after 4 s to avoid distraction */
+    setTimeout(() => { wrap.style.display = 'none'; }, 4000);
+  })();
+
+  /* ── Copy card number ── */
+  function copyCard(number, btn) {
+    navigator.clipboard.writeText(number).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      /* Fallback for older browsers */
+      const el = document.createElement('textarea');
+      el.value = number;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+{% endblock %}

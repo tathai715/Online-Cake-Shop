@@ -1,41 +1,37 @@
 {% extends 'base.html' %}
-
-{% block title %}Home Page{% endblock %}
-
+{% block title %}Shop - Dreamy Bites{% endblock %}
 {% block content %}
 {% load static %}
 
 <div class="page-breadcrumb">
   <div class="container">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="home.html"><i class="bi bi-house me-1"></i>Home</a></li>
+      <li class="breadcrumb-item">
+        <a href="{% url 'home' %}"><i class="bi bi-house me-1"></i>Home</a>
+      </li>
       <li class="breadcrumb-item active">Shop</li>
     </ol>
   </div>
 </div>
 
-<div class="contact-banner text-center py-5 mb-5 shadow-sm" style="background: linear-gradient(135deg, #e6f4e8 0%, #fce8ef 100%); border-bottom: 2px solid #f2b5c8;">
-        <div class="container">
-            <h1 class="display-4 fw-bold mb-0" style="color: #6b4c3b; font-family: 'Playfair Display', serif; letter-spacing: 2px;">
-                Shop 
-            </h1>
-            <p class="lead mt-2 mb-0" style="color: #7db88a; font-weight: 500;">
-                Created with Love and Delivered with Care
-            </p>
-            <span class="shop-hero-tag">✦ Fresh Baked Daily</span>
-        </div>
+<div class="contact-banner text-center py-5 mb-5 shadow-sm" style="background:linear-gradient(135deg,#e6f4e8 0%,#fce8ef 100%);
+         border-bottom:2px solid #f2b5c8;">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-0" style="color:#6b4c3b;font-family:'Playfair Display',serif;letter-spacing:2px;">
+      Shop
+    </h1>
+    <p class="lead mt-2 mb-0" style="color:#7db88a;font-weight:500;">
+      Created with Love and Delivered with Care
+    </p>
+    <span class="shop-hero-tag">✦ Fresh Baked Daily</span>
+  </div>
 </div>
 
-
-
-<!-- ══════════════════════════════════════
-     SHOP — SIDEBAR + PRODUCT GRID
-══════════════════════════════════════ -->
 <section class="shop-section">
   <div class="container">
     <div class="row g-4 align-items-start">
 
-      <!-- ───── SIDEBAR ───── -->
+      <!-- ═══════════ SIDEBAR ═══════════ -->
       <div class="col-lg-3">
         <div class="shop-sidebar">
 
@@ -43,507 +39,331 @@
           <div class="sidebar-card">
             <div class="sidebar-title">🔍 Search</div>
             <div class="search-wrap">
-              <input type="text" placeholder="Find a cake…"/>
-              <button><i class="bi bi-search"></i></button>
+              <input type="text" id="searchInput" placeholder="Find a cake…" oninput="searchProducts(this.value)" />
+              <button onclick="searchProducts(document.getElementById('searchInput').value)">
+                <i class="bi bi-search"></i>
+              </button>
             </div>
           </div>
 
-          <!-- Cake Categories -->
+          <!-- Categories -->
           <div class="sidebar-card">
             <div class="sidebar-title">🎂 Cake Categories</div>
-            <ul class="cat-list">
-                <li><a href="#" class="active" onclick="switchTab('all');return false;">All cakes <span class="cat-count">25</span></a></li>
-                <li><a href="#menu" onclick="switchTab('trending')">🔥 Trending</a></li>
-                <li><a href="#menu" onclick="switchTab('theme')">🎨 Theme Cakes</a></li>
-                <li><a href="#menu" onclick="switchTab('wedding')">💍 Wedding Cakes</a></li>
-                <li><a href="#menu" onclick="switchTab('custom')">✨ Custom Cakes</a></li>
-                <li><a href="#menu" onclick="switchTab('cupcakes')">🧁 Cupcakes</a></li>
-                <li><a href="#menu" onclick="switchTab('pastries')">🍰 Pastries</a></li>
-                <li><a href="#menu" onclick="switchTab('seasonal')">🌸 Seasonal Specials</a></li>
-                <li><a href="#menu" onclick="switchTab('3d cakes')">🎂 3D-Cakes</a></li>
+            <ul class="cat-list" id="sidebarCatList">
+              <li>
+                <a href="#" class="active" data-cat="all" onclick="filterCakes('all');return false;" style="text-decoration: none;">
+                  All Cakes
+                  <span class="cat-count">{{ products.count }}</span>
+                </a>
+              </li>
+              {% for cat in categories %}
+              <li>
+                <a href="#" data-cat="{{ cat.cat_name|slugify }}"
+                  onclick="filterCakes('{{ cat.cat_name|slugify }}');return false;"
+                  style="text-decoration: none;">
+                  {{ cat.cat_name }}
+                  <span class="cat-count">{{ cat.products.count }}</span>
+                </a>
+              </li>
+              {% endfor %}
             </ul>
-        </div>
+          </div>
+
 
           <!-- Top Sale Products -->
           <div class="sidebar-card">
             <div class="sidebar-title">🏆 Top Sale Products</div>
+            {% for sale in products|slice:":4" %}
             <div class="sale-item">
-              <div class="sale-img">🍓</div>
+              <div class="sale-img" style="width:54px;height:54px;
+                           border-radius:12px;overflow:hidden;flex-shrink:0;
+                           background:#fce8ef;display:flex;align-items:center;
+                           justify-content:center;">
+                {% if sale.p_img and sale.p_img.name %}
+                <img src="/media/{{ sale.p_img.name }}" alt="{{ sale.title }}" style="width:54px;height:54px;
+                              object-fit:cover;display:block;" onerror="this.parentElement.innerHTML=
+                                '<i class=\'bi bi-cake2\' style=\'font-size:1.4rem;color:#6b4c3b;\'></i>'" />
+                {% else %}
+                <i class="bi bi-cake2" style="font-size:1.4rem;color:#6b4c3b;"></i>
+                {% endif %}
+              </div>
               <div>
-                <div class="sale-name">Strawberry Bliss</div>
+                <div class="sale-name">{{ sale.title }}</div>
                 <div class="sale-stars">★★★★★</div>
-                <div class="sale-price">₹ 300</div>
+                <div class="sale-price">₹ {{ sale.price }}</div>
               </div>
             </div>
-            <div class="sale-item">
-              <div class="sale-img">🍫</div>
-              <div>
-                <div class="sale-name">Dark Truffle</div>
-                <div class="sale-stars">★★★★★</div>
-                <div class="sale-price">₹ 567</div>
-              </div>
-            </div>
-            <div class="sale-item">
-              <div class="sale-img">🎂</div>
-              <div>
-                <div class="sale-name">Birthday Classic</div>
-                <div class="sale-stars">★★★★☆</div>
-                <div class="sale-price">₹ 500</div>
-              </div>
-            </div>
-            <div class="sale-item">
-              <div class="sale-img">🧁</div>
-              <div>
-                <div class="sale-name">Choco Cupcake</div>
-                <div class="sale-stars">★★★★★</div>
-                <div class="sale-price">₹ 234</div>
-              </div>
-            </div>
+            {% endfor %}
           </div>
 
         </div>
       </div>
 
-      <!-- ───── PRODUCT GRID ───── -->
+      <!-- ═══════════ PRODUCT GRID ═══════════ -->
       <div class="col-lg-9">
 
         <!-- Filter Pills -->
-        <div class="filter-pills">
-          <button class="filter-pill active" onclick="filterCakes('all')">All</button>
-          <button class="filter-pill" onclick="filterCakes('trending')">🔥 Trending</button>
-          <button class="filter-pill" onclick="filterCakes('theme')">🎨 Theme Cakes</button>
-          <button class="filter-pill" onclick="filterCakes('wedding')">💍 Wedding Cakes</button>
-          <button class="filter-pill" onclick="filterCakes('custom')">✨ Custom Cakes</button>
-          <button class="filter-pill" onclick="filterCakes('cupcakes')">🧁 Cupcakes</button>
-          <button class="filter-pill" onclick="filterCakes('pastries')">🍰 Pastries</button>
-          <button class="filter-pill" onclick="filterCakes('seasonal')">🌸 Seasonal Specials</button>
-          <button class="filter-pill" onclick="filterCakes('3d cakes')">🎂 3D-Cakes</button>
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill active" data-cat="all" onclick="filterCakes('all')">All</button>
+          {% for cat in categories %}
+          <button class="filter-pill" data-cat="{{ cat.cat_name|slugify }}"
+            onclick="filterCakes('{{ cat.cat_name|slugify }}')">
+            {{ cat.cat_name }}
+          </button>
+          {% endfor %}
         </div>
 
         <!-- Toolbar -->
-        <div class="shop-toolbar">
-          <span class="result-count">Showing <strong id="resultCount">25</strong> products</span>
-          <div class="d-flex align-items-center gap-2">
-            <label style="font-size:.84rem;color:var(--muted)">Sort by:</label>
-            <select id="sortSelect" onchange="sortProducts()">
-              <option value="default">Default</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="name">Name A–Z</option>
-            </select>
+        <div style="background:#fff;border-radius:15px;
+                    box-shadow:0 2px 10px rgba(0,0,0,.05);
+                    margin-bottom:22px;border:1px solid #f8f9fa;">
+          <div style="display:flex;justify-content:space-between;
+                      align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px;">
+            <span style="color:#9b8278;font-size:.9rem;">
+              Showing <strong id="resultCount">{{ products.count }}</strong> products
+            </span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label style="color:#6b4c3b;font-size:.88rem;">Sort by:</label>
+              <select id="sortSelect" onchange="sortProducts()" style="border:2px solid #fce8ef;border-radius:10px;
+                       padding:6px 14px;font-size:.86rem;color:#3d2b22;
+                       background:#fff;outline:none;cursor:pointer;">
+                <option value="default" {% if current_sort == 'default' %}selected{% endif %}>
+                  Default
+                </option>
+                <option value="price-asc" {% if current_sort == 'price-asc' %}selected{% endif %}>
+                  Price: Low to High
+                </option>
+                <option value="price-desc" {% if current_sort == 'price-desc' %}selected{% endif %}>
+                  Price: High to Low
+                </option>
+                <option value="name" {% if current_sort == 'name' %}selected{% endif %}>
+                  Name A–Z
+                </option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <!-- Products -->
+        <!-- ═══ PRODUCTS GRID ═══ -->
         <div class="row g-4" id="productGrid">
-
-          <!-- ── FRUIT CAKES ── -->
-          <div class="col-sm-6 col-xl-4 product-item" data-category="fruit" data-price="300" data-name="Strawberry Bliss">
+          {% for product in products %}
+          <div class="col-sm-6 col-xl-4 product-item" data-category="{{ product.category.cat_name|slugify }}"
+            data-price="{{ product.clean_price }}" data-name="{{ product.title }}" data-index="{{ forloop.counter }}">
             <div class="product-card">
-              <div class="product-img bg-pink">🍓
-                <span class="prod-badge">Bestseller</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
+
+              <!-- IMAGE -->
+              <div style="width:100%;height:300px;position:relative;
+                          overflow:hidden;border-radius:20px 20px 0 0;
+                          background:#fce8ef;display:flex;
+                          align-items:center;justify-content:center;">
+
+                {% if product.p_img %}
+                <img src="{{ product.p_img.url }}" alt="{{ product.title }}" style="position:absolute;top:0;left:0;
+                           width:100%;height:100%;
+                           object-fit:cover;
+                           border-radius:20px 20px 0 0;
+                           z-index:1;" onerror="this.remove()" />
+                {% else %}
+                <!-- Fallback icon -->
+                <i class="bi bi-cake2" style="font-size:3rem;color:#e891b0;
+                            position:relative;z-index:0;"></i>
+                {% endif %}
+
+                <!-- Label badge -->
+                {% if product.label != "None" %}
+                <span style="position:absolute;top:11px;left:11px;
+                               background:#e891b0;color:#fff;
+                               font-size:.67rem;font-weight:700;
+                               padding:3px 10px;border-radius:20px;
+                               z-index:2;letter-spacing:.04em;">
+                  {{ product.label }}
+                </span>
+                {% endif %}
               </div>
+
+              <!-- CARD BODY -->
               <div class="card-body">
-                <div class="card-cat">Fruit Cake</div>
-                <div class="card-name">Strawberry Bliss</div>
-                <div class="card-stars">★★★★★ <span>(128)</span></div>
-                <div class="card-desc">Fresh strawberries, Chantilly cream & moist sponge layers</div>
+                <div class="card-cat">{{ product.category.cat_name }}</div>
+                <div class="card-name">{{ product.title }}</div>
+                <div class="card-stars">
+                  ★★★★★ <span>({{ product.review_count|default:"New" }})</span>
+                </div>
+                <div class="card-desc">{{ product.description|truncatechars:75 }}</div>
                 <div class="card-footer-row">
-                  <div class="card-price">₹ 300</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
+                  <div class="card-price">₹ {{ product.price }}</div>
+
+                  {% if product.cart_qty > 0 %}
+                  <!-- Quantity stepper (item already in cart) -->
+                  <div class="qty-stepper" data-product-id="{{ product.id }}"
+                       data-add-url="{% url 'add-to-cart' product.id %}"
+                       data-dec-url="{% url 'decrement-from-cart' product.id %}">
+                    <button class="qty-btn qty-minus" type="button">−</button>
+                    <span class="qty-count">{{ product.cart_qty }}</span>
+                    <button class="qty-btn qty-plus" type="button">+</button>
+                  </div>
+                  {% else %}
+                  <!-- Add to cart button -->
+                  <a href="{% url 'add-to-cart' product.id %}" class="ajax-add-to-cart btn-add text-decoration-none"
+                    data-url="{% url 'add-to-cart' product.id %}"
+                    data-dec-url="{% url 'decrement-from-cart' product.id %}"
+                    data-product-id="{{ product.id }}"
+                    style="display:inline-block;text-align:center;line-height:30px;">
+                    Add to cart
+                  </a>
+                  {% endif %}
                 </div>
               </div>
+
             </div>
           </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="fruit" data-price="500" data-name="Mango Tango">
-            <div class="product-card">
-              <div class="product-img bg-peach">🥭
-                <span class="prod-badge grn">New</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Fruit Cake</div>
-                <div class="card-name">Mango Tango</div>
-                <div class="card-stars">★★★★★ <span>(96)</span></div>
-                <div class="card-desc">Alphonso mango mousse, cream layers & fresh mango glaze</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 500</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
+          {% empty %}
+          <div class="col-12 text-center py-5">
+            <div style="font-size:4rem;">🎂</div>
+            <h3 style="color:#6b4c3b;font-family:'Playfair Display',serif;">
+              No products found!
+            </h3>
+            <p style="color:#9b8278;">Check back later for fresh treats.</p>
           </div>
+          {% endfor %}
+        </div>
 
-          <div class="col-sm-6 col-xl-4 product-item" data-category="fruit" data-price="689" data-name="Mixed Berry Delight">
-            <div class="product-card">
-              <div class="product-img bg-lav">🍇
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Fruit Cake</div>
-                <div class="card-name">Mixed Berry Delight</div>
-                <div class="card-stars">★★★★☆ <span>(74)</span></div>
-                <div class="card-desc">Blueberry, raspberry & blackcurrant compote on vanilla sponge</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 689</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
+        <!-- No results message -->
+        <div id="noResults" style="display:none;text-align:center;padding:40px 0;">
+          <div style="font-size:3.5rem;">🎂</div>
+          <p style="color:#9b8278;">No cakes found in this category.</p>
+        </div>
+
+        <!-- Bake Your Own Cake CTA Banner (Shown only for custom cake category) -->
+        <div id="customCakeCTA" class="text-center py-5" style="display: none; transition: opacity 0.3s ease;">
+          <div style="background: linear-gradient(135deg, #fce8ef 0%, #e6f4e8 100%);
+                      padding: 40px 30px;
+                      border-radius: 24px;
+                      border: 2px dashed var(--pink-deep);
+                      max-width: 550px;
+                      margin: 0 auto;
+                      box-shadow: 0 10px 30px rgba(232, 145, 176, 0.15);">
+            <div style="font-size: 3rem; margin-bottom: 15px;">✨🎂✨</div>
+            <h3 style="color: var(--brown); margin-bottom: 12px; font-family: 'Playfair Display', serif; font-weight: 700;">
+              Looking for something unique?
+            </h3>
+            <p style="color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 25px;">
+              Whether it's a dream wedding cake, a whimsical birthday creation, or your own custom flavors and designs, our expert bakers can bring your sweet vision to life!
+            </p>
+            <a href="{% url 'contact' %}" class="text-decoration-none" style="display: inline-block;
+                         background: var(--pink-deep);
+                         color: #fff;
+                         border: none;
+                         border-radius: 30px;
+                         padding: 12px 36px;
+                         font-weight: 700;
+                         font-size: 0.95rem;
+                         box-shadow: 0 6px 20px rgba(232, 145, 176, 0.4);
+                         transition: all 0.25s ease;"
+               onmouseover="this.style.background='var(--pink)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 24px rgba(232, 145, 176, 0.6)';"
+               onmouseout="this.style.background='var(--pink-deep)'; this.style.transform='none'; this.style.boxShadow='0 6px 20px rgba(232, 145, 176, 0.4)';">
+              Bake your own cake
+            </a>
           </div>
+        </div>
 
-          <div class="col-sm-6 col-xl-4 product-item" data-category="fruit" data-price="431" data-name="Kiwi Lime Zest">
-            <div class="product-card">
-              <div class="product-img bg-green">🥝
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Fruit Cake</div>
-                <div class="card-name">Kiwi Lime Zest</div>
-                <div class="card-stars">★★★★★ <span>(58)</span></div>
-                <div class="card-desc">Fresh kiwi, lime curd & mascarpone cream on chiffon base</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 431</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <!-- ── CHOCOLATE CAKES ── -->
-          <div class="col-sm-6 col-xl-4 product-item" data-category="chocolate" data-price="567" data-name="Dark Truffle">
-            <div class="product-card">
-              <div class="product-img bg-choc">🍫
-                <span class="prod-badge gld">Fan Fav</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Chocolate Cake</div>
-                <div class="card-name">Dark Truffle</div>
-                <div class="card-stars">★★★★★ <span>(215)</span></div>
-                <div class="card-desc">Belgian dark chocolate, salted caramel & hazelnut praline</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 567 <span class="old">₹750</span></div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="chocolate" data-price="780" data-name="Molten Lava">
-            <div class="product-card">
-              <div class="product-img bg-pink">🌋
-                <span class="prod-badge">Hot</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Chocolate Cake</div>
-                <div class="card-name">Molten Lava</div>
-                <div class="card-stars">★★★★★ <span>(182)</span></div>
-                <div class="card-desc">Warm gooey chocolate centre, cocoa sponge & vanilla dust</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 780</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="chocolate" data-price="989" data-name="White Choco Dream">
-            <div class="product-card">
-              <div class="product-img bg-green">⬜
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Chocolate Cake</div>
-                <div class="card-name">White Choco Dream</div>
-                <div class="card-stars">★★★★☆ <span>(101)</span></div>
-                <div class="card-desc">Creamy white chocolate ganache with raspberry swirl centre</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 989</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="chocolate" data-price="999" data-name="Choco Hazelnut">
-            <div class="product-card">
-              <div class="product-img bg-choc">🌰
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Chocolate Cake</div>
-                <div class="card-name">Choco Hazelnut</div>
-                <div class="card-stars">★★★★★ <span>(143)</span></div>
-                <div class="card-desc">Ferrero-inspired layers of hazelnut cream & cocoa sponge</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 999</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ── CUPCAKES ── -->
-          <div class="col-sm-6 col-xl-4 product-item" data-category="cupcakes" data-price="85" data-name="Pink Velvet Cupcake">
-            <div class="product-card">
-              <div class="product-img bg-pink">🧁
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">CupCake</div>
-                <div class="card-name">Pink Velvet</div>
-                <div class="card-stars">★★★★★ <span>(204)</span></div>
-                <div class="card-desc">Moist red velvet base with cream cheese rose swirl</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 85 <small style="font-size:.7rem;color:var(--muted)">/pc</small></div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="cupcakes" data-price="234" data-name="Choco Dozen">
-            <div class="product-card">
-              <div class="product-img bg-choc">🍪
-                <span class="prod-badge grn">Popular</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">CupCake</div>
-                <div class="card-name">Choco Dozen</div>
-                <div class="card-stars">★★★★★ <span>(188)</span></div>
-                <div class="card-desc">Rich chocolate sponge, fudge frosting & sprinkles</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 234 <small style="font-size:.7rem;color:var(--muted)">/6pc</small></div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="cupcakes" data-price="95" data-name="Coffee Caramel Cup">
-            <div class="product-card">
-              <div class="product-img bg-peach">☕
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">CupCake</div>
-                <div class="card-name">Coffee Caramel</div>
-                <div class="card-stars">★★★★★ <span>(119)</span></div>
-                <div class="card-desc">Espresso sponge, salted caramel drizzle & coffee cream</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 95 <small style="font-size:.7rem;color:var(--muted)">/pc</small></div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="cupcakes" data-price="589" data-name="Assorted Box">
-            <div class="product-card">
-              <div class="product-img bg-lav">🎁
-                <span class="prod-badge">Box of 12</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">CupCake</div>
-                <div class="card-name">Assorted Box</div>
-                <div class="card-stars">★★★★☆ <span>(77)</span></div>
-                <div class="card-desc">Mix of 4 flavours — vanilla, choco, strawberry & lemon</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 589 <small style="font-size:.7rem;color:var(--muted)">/12pc</small></div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ── BIRTHDAY CAKES ── -->
-          <div class="col-sm-6 col-xl-4 product-item" data-category="birthday" data-price="500" data-name="Birthday Classic">
-            <div class="product-card">
-              <div class="product-img bg-pink">🎉
-                <span class="prod-badge">Party Hit</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Birthday Cake</div>
-                <div class="card-name">Birthday Classic</div>
-                <div class="card-stars">★★★★★ <span>(312)</span></div>
-                <div class="card-desc">Vanilla sponge, rainbow sprinkles & signature butter cream</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 500</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="birthday" data-price="1300" data-name="Unicorn Birthday">
-            <div class="product-card">
-              <div class="product-img bg-green">🦄
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Birthday Cake</div>
-                <div class="card-name">Unicorn Birthday</div>
-                <div class="card-stars">★★★★★ <span>(91)</span></div>
-                <div class="card-desc">Pastel ombré sponge with edible glitter & sugar horn</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 1,300</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="birthday" data-price="1870" data-name="Galaxy Smash">
-            <div class="product-card">
-              <div class="product-img bg-lav">🪐
-                <span class="prod-badge gld">Surprise</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Birthday Cake</div>
-                <div class="card-name">Galaxy Smash</div>
-                <div class="card-stars">★★★★★ <span>(67)</span></div>
-                <div class="card-desc">Galaxy swirl fondant with surprise candy-filled interior</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 1,870</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ── CUSTOM CAKES ── -->
-          <div class="col-sm-6 col-xl-4 product-item" data-category="custom" data-price="4580" data-name="Designer Fondant">
-            <div class="product-card">
-              <div class="product-img bg-pink">🎨
-                <span class="prod-badge">Custom</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Custom Cake</div>
-                <div class="card-name">Designer Fondant</div>
-                <div class="card-stars">★★★★★ <span>(43)</span></div>
-                <div class="card-desc">Fully bespoke design — fondant sculpted to your theme</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 4,580</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="custom" data-price="9999" data-name="Premium 3-Tier">
-            <div class="product-card">
-              <div class="product-img bg-green">👑
-                <span class="prod-badge grn">3-Tier</span>
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Custom Cake</div>
-                <div class="card-name">Premium 3-Tier</div>
-                <div class="card-stars">★★★★★ <span>(27)</span></div>
-                <div class="card-desc">Three-tier showstopper — choose flavours, colours & décor</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 9,999</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-xl-4 product-item" data-category="custom" data-price="1290" data-name="Photo Print Cake">
-            <div class="product-card">
-              <div class="product-img bg-peach">📸
-                <button class="wish-btn"><i class="bi bi-heart"></i></button>
-              </div>
-              <div class="card-body">
-                <div class="card-cat">Custom Cake</div>
-                <div class="card-name">Photo Print Cake</div>
-                <div class="card-stars">★★★★☆ <span>(88)</span></div>
-                <div class="card-desc">Edible photo print on your choice of flavour & size</div>
-                <div class="card-footer-row">
-                  <div class="card-price">₹ 1,290</div>
-                  <button class="btn-add" onclick="addToCart(this)">Add to cart</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /productGrid -->
-
-        <!-- Pagination -->
-        <nav class="mt-5 d-flex justify-content-center">
-          <ul class="pagination">
-            <li class="page-item disabled"><a class="page-link" href="#">‹ Prev</a></li>
-            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-            <li class="page-item"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item"><a class="page-link" href="#">Next ›</a></li>
-          </ul>
-        </nav>
 
       </div>
     </div>
   </div>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  /* Filter products */
-  function filterCakes(cat) {
-    const items = document.querySelectorAll('.product-item');
-    let count = 0;
-    items.forEach(item => {
-      const show = cat === 'all' || item.dataset.category === cat;
-      item.style.display = show ? '' : 'none';
-      if (show) count++;
-    });
-    document.getElementById('resultCount').textContent = count;
+  document.addEventListener('DOMContentLoaded', function () {
 
-    /* sidebar active */
-    document.querySelectorAll('.cat-list a').forEach(a => a.classList.remove('active'));
-    const sideLink = document.querySelector(`.cat-list a[onclick*="'${cat}'"]`);
-    if (sideLink) sideLink.classList.add('active');
+    /* ── Filter by Category ── */
+    window.filterCakes = function (cat) {
+      const items = document.querySelectorAll('.product-item');
+      let count = 0;
+      items.forEach(item => {
+        const show = cat === 'all' || item.dataset.category === cat;
+        item.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
 
-    /* pill active */
-    document.querySelectorAll('.filter-pill').forEach(p => {
-      const t = p.textContent.trim().toLowerCase();
-      p.classList.toggle('active',
-        (cat === 'all' && t === 'all') ||
-        (cat !== 'all' && t.includes(cat.replace('cupcakes','cupcake')))
-      );
-    });
-  }
+      const rc = document.getElementById('resultCount');
+      if (rc) rc.textContent = count;
 
-  /* Sort products */
-  function sortProducts() {
-    const val = document.getElementById('sortSelect').value;
-    const grid = document.getElementById('productGrid');
-    const items = [...grid.querySelectorAll('.product-item')];
-    items.sort((a, b) => {
-      if (val === 'price-asc')  return +a.dataset.price - +b.dataset.price;
-      if (val === 'price-desc') return +b.dataset.price - +a.dataset.price;
-      if (val === 'name')       return a.dataset.name.localeCompare(b.dataset.name);
-      return 0;
-    });
-    items.forEach(i => grid.appendChild(i));
-  }
+      const noRes = document.getElementById('noResults');
+      if (noRes) noRes.style.display = count === 0 ? 'block' : 'none';
 
-  /* Add to cart feedback */
-  function addToCart(btn) {
-    const orig = btn.textContent;
-    btn.textContent = '✓ Added!';
-    btn.style.background = 'var(--green-deep)';
-    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1400);
-  }
+      // Toggle Custom Cake CTA Button
+      const customCTA = document.getElementById('customCakeCTA');
+      if (customCTA) {
+        if (cat === 'custom-cake' || cat === 'custom-cakes' || cat.includes('custom')) {
+          customCTA.style.display = 'block';
+        } else {
+          customCTA.style.display = 'none';
+        }
+      }
+
+      document.querySelectorAll('#sidebarCatList a').forEach(a => {
+        a.classList.toggle('active', a.dataset.cat === cat);
+      });
+      document.querySelectorAll('#filterPills .filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.cat === cat);
+      });
+    };
+
+    /* ── Sort Products ── */
+    window.sortProducts = function () {
+      const val = document.getElementById('sortSelect').value;
+      const grid = document.getElementById('productGrid');
+      const items = [...grid.querySelectorAll('.product-item')];
+      items.sort((a, b) => {
+        if (val === 'price-asc') return +a.dataset.price - +b.dataset.price;
+        if (val === 'price-desc') return +b.dataset.price - +a.dataset.price;
+        if (val === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+        return +a.dataset.index - +b.dataset.index;
+      });
+      items.forEach(i => grid.appendChild(i));
+    };
+
+    /* ── Search Products ── */
+    window.searchProducts = function (query) {
+      const q = query.toLowerCase().trim();
+      const items = document.querySelectorAll('.product-item');
+      let count = 0;
+      items.forEach(item => {
+        const show = q === '' || (item.dataset.name || '').toLowerCase().includes(q);
+        item.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+      const rc = document.getElementById('resultCount');
+      if (rc) rc.textContent = count;
+      const noRes = document.getElementById('noResults');
+      if (noRes) noRes.style.display = count === 0 ? 'block' : 'none';
+    };
+
+    /* ── Filter by Price ── */
+    window.filterByPrice = function (maxPrice) {
+      const max = +maxPrice;
+      const items = document.querySelectorAll('.product-item');
+      let count = 0;
+      items.forEach(item => {
+        const show = +item.dataset.price <= max;
+        item.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+      const rc = document.getElementById('resultCount');
+      if (rc) rc.textContent = count;
+      const noRes = document.getElementById('noResults');
+      if (noRes) noRes.style.display = count === 0 ? 'block' : 'none';
+    };
+
+    /* ── Auto-filter from URL query param ── */
+    const urlParams = new URLSearchParams(window.location.search);
+    const catParam = urlParams.get('category');
+    if (catParam) {
+      filterCakes(catParam);
+    }
+
+  });
 </script>
-</body>
-</html>
+
 {% endblock %}

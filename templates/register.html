@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% block title %}Registration{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="page-breadcrumb">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#"><i class="bi bi-house me-1"></i>Home</a></li>
+      <li class="breadcrumb-item active">Sign Up</li>
+    </ol>
+  </div>
+</div>
+
+<section class="reg-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+
+        <div class="reg-card">
+          <div class="reg-header">
+             <div class="logo-icon">
+              <img src="{% static 'pic1.jpeg' %}" alt="Icon"
+            style="width:40px;height:40px;border-radius:50%;margin-right:0px;">
+        </div>
+            <h2 class="reg-title">Create Your Account</h2>
+            <p class="reg-sub">Join Dreamy Bites and start ordering your dream cakes</p>
+          </div>
+
+          <form name="reg-frm" method="post" action="{% url 'reg-page' %}" novalidate>
+            {% csrf_token %}
+
+            <!-- Non Field Errors -->
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+              </div>
+            {% endif %}
+
+            <!-- Username -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_username">
+                <i class="bi bi-person me-1"></i> Username
+              </label>
+
+              {{ form.username }}
+
+              {% if form.username.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.username.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- First Name -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_first_name">
+                <i class="bi bi-person-badge me-1"></i> First Name
+              </label>
+
+              {{ form.first_name }}
+
+              {% if form.first_name.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.first_name.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Last Name -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_last_name">
+                <i class="bi bi-person-badge me-1"></i> Last Name
+              </label>
+
+              {{ form.last_name }}
+
+              {% if form.last_name.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.last_name.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Email -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_email">
+                <i class="bi bi-envelope me-1"></i> Email Address
+              </label>
+
+              {{ form.email }}
+
+              {% if form.email.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.email.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Mobile -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_mobile">
+                <i class="bi bi-phone me-1"></i> Mobile Number
+              </label>
+
+              {{ form.mobile }}
+
+              {% if form.mobile.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.mobile.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_password1">
+                <i class="bi bi-lock me-1"></i> Password
+              </label>
+
+              <div class="reg-pw-wrap">
+
+                {{ form.password1 }}
+
+                <button type="button"
+                        class="reg-pw-toggle"
+                        onclick="togglePw('id_password1', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+
+              </div>
+
+              {% if form.password1.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.password1.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="reg-field">
+              <label class="reg-label" for="id_password2">
+                <i class="bi bi-lock-fill me-1"></i> Confirm Password
+              </label>
+
+              <div class="reg-pw-wrap">
+
+                {{ form.password2 }}
+
+                <button type="button"
+                        class="reg-pw-toggle"
+                        onclick="togglePw('id_password2', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+
+              </div>
+
+              {% if form.password2.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.password2.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" name="ok" class="reg-submit">
+              <i class="bi bi-person-check me-2"></i>Create Account
+            </button>
+
+            <p class="reg-login-link">
+              Already have an account?
+              <a href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#authModal">
+                Login here
+              </a>
+            </p>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
